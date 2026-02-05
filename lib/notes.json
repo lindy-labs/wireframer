@@ -1,0 +1,147 @@
+{
+  "landing": {
+    "designGoal": [
+      "User understands what Spells does",
+      "User feels this is trustworthy",
+      "User knows how to get started"
+    ],
+    "engineeringNotes": [
+      "Show TVL and user count for trust",
+      "Protocol logos for credibility",
+      "Two CTAs: Connect (primary) and Explore (secondary)"
+    ]
+  },
+  "home-empty": {
+    "designGoal": [
+      "User feels welcomed, not lost",
+      "Clear path to first action",
+      "Understand the value proposition"
+    ],
+    "engineeringNotes": [
+      "Single CTA to Discover",
+      "Friendly illustration/empty state",
+      "No overwhelming options"
+    ]
+  },
+  "home": {
+    "designGoal": [
+      "Quick portfolio health check",
+      "See earnings at a glance",
+      "Know when spells run next"
+    ],
+    "engineeringNotes": [
+      "Summary stats at top",
+      "Spell cards show key metrics",
+      "Easy access to add more spells"
+    ]
+  },
+  "discover": {
+    "designGoal": [
+      "Find spells that match strategy",
+      "Compare options easily",
+      "Understand what each spell does"
+    ],
+    "engineeringNotes": [
+      "Filter by category",
+      "Show APY, min deposit, casts",
+      "Cards link to detail view"
+    ]
+  },
+  "detail": {
+    "designGoal": [
+      "Understand how the spell works",
+      "Assess risk vs reward",
+      "Feel confident to cast"
+    ],
+    "engineeringNotes": [
+      "Visual flow diagram",
+      "Clear risk warnings",
+      "Social proof (recent casters)",
+      "Sticky CTA on mobile"
+    ]
+  },
+  "connect": {
+    "designGoal": [
+      "Quick wallet selection",
+      "Recognize familiar options",
+      "Smooth connection flow"
+    ],
+    "engineeringNotes": [
+      "Popular wallets first",
+      "Show connection status",
+      "Handle errors gracefully"
+    ]
+  },
+  "config": {
+    "designGoal": [
+      "Set parameters with confidence",
+      "Understand the commitment",
+      "See estimated returns"
+    ],
+    "engineeringNotes": [
+      "Show available balance",
+      "Validate min/max amounts",
+      "Real-time yield estimate"
+    ]
+  },
+  "preview": {
+    "designGoal": [
+      "Final check before committing",
+      "No surprises on fees",
+      "Easy to go back and edit"
+    ],
+    "engineeringNotes": [
+      "Show all fees clearly",
+      "Breakdown of transaction",
+      "Edit link returns to config"
+    ]
+  },
+  "approval": {
+    "designGoal": [
+      "Understand what signing means",
+      "Feel safe approving",
+      "Know this is standard"
+    ],
+    "engineeringNotes": [
+      "Explain approval step",
+      "Show wallet prompt guidance",
+      "Handle rejection gracefully"
+    ]
+  },
+  "pending": {
+    "designGoal": [
+      "Know transaction is processing",
+      "Understand wait time",
+      "Can verify on-chain"
+    ],
+    "engineeringNotes": [
+      "Show progress animation",
+      "Link to block explorer",
+      "Auto-advance on completion"
+    ]
+  },
+  "success": {
+    "designGoal": [
+      "Celebrate the win",
+      "Know what happens next",
+      "Easy to share or continue"
+    ],
+    "engineeringNotes": [
+      "Confetti/success animation",
+      "Summary of what was cast",
+      "Clear next actions"
+    ]
+  },
+  "failed": {
+    "designGoal": [
+      "Understand what went wrong",
+      "Know how to fix it",
+      "Not feel stuck"
+    ],
+    "engineeringNotes": [
+      "Clear error message",
+      "Actionable recovery options",
+      "Link to support if needed"
+    ]
+  }
+}

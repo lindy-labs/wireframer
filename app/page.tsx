@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useCallback, useRef, useEffect } from 'react'
-import { Smartphone, Monitor, Signal, Wifi, BatteryFull, Settings, X, Sun, Moon, FileText, GitBranch, ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react'
+import { Smartphone, Monitor, Signal, Wifi, BatteryFull, Settings, X, Sun, Moon, FileText, GitBranch, ChevronDown, ChevronLeft, ChevronRight, Play, MonitorSmartphone } from 'lucide-react'
 import html2canvas from 'html2canvas'
 
 import { TabBar } from '@/components/ui'
@@ -55,7 +55,10 @@ export default function PrototypePage() {
   const [selectedHistoryItem, setSelectedHistoryItem] = useState<SpellHistoryItem>(SPELL_HISTORY[0])
   const [flowState, setFlowState] = useState<string | null>(null)
   const [amount, setAmount] = useState('1,000')
-  const [viewerMode, setViewerMode] = useState<'dark' | 'light'>('dark')
+  const [themePreference, setThemePreference] = useState<'dark' | 'light' | 'system'>('dark')
+  const [systemTheme, setSystemTheme] = useState<'dark' | 'light'>('dark')
+  const viewerMode = themePreference === 'system' ? systemTheme : themePreference
+  const setViewerMode = (mode: 'dark' | 'light') => setThemePreference(mode)
   const [viewportMode, setViewportMode] = useState<ViewportMode>('mobile')
   const [toast, setToast] = useState<string | null>(null)
   const [isExporting, setIsExporting] = useState(false)
@@ -72,6 +75,15 @@ export default function PrototypePage() {
   const [journeyStepIndex, setJourneyStepIndex] = useState(0)
   const [favoriteSpellIds, setFavoriteSpellIds] = useState<number[]>([1, 4]) // Pre-populate with some favorites for demo
   const phoneRef = useRef<HTMLDivElement>(null)
+
+  // Listen for OS theme changes
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    setSystemTheme(mq.matches ? 'dark' : 'light')
+    const handler = (e: MediaQueryListEvent) => setSystemTheme(e.matches ? 'dark' : 'light')
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
 
   const toggleFavorite = useCallback((spellId: number) => {
     setFavoriteSpellIds(prev => 
@@ -256,10 +268,10 @@ export default function PrototypePage() {
                   <button
                     className={cn(
                       'px-2 py-1.5 rounded-pill text-sm font-medium transition-colors flex items-center justify-center gap-1',
-                      viewerMode === 'dark' ? 'bg-white text-black' : 'text-light-500'
+                      themePreference === 'dark' ? 'bg-white text-black' : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
                     )}
                     onClick={() => {
-                      setViewerMode('dark')
+                      setThemePreference('dark')
                       setShowSettings(false)
                     }}
                   >
@@ -269,15 +281,30 @@ export default function PrototypePage() {
                   <button
                     className={cn(
                       'px-2 py-1.5 rounded-pill text-sm font-medium transition-colors flex items-center justify-center gap-1',
-                      viewerMode === 'light' ? 'bg-black text-white' : 'text-dark-300'
+                      themePreference === 'light' ? 'bg-black text-white' : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
                     )}
                     onClick={() => {
-                      setViewerMode('light')
+                      setThemePreference('light')
                       setShowSettings(false)
                     }}
                   >
                     <Sun size={14} />
                     Light
+                  </button>
+                  <button
+                    className={cn(
+                      'px-2 py-1.5 rounded-pill text-sm font-medium transition-colors flex items-center justify-center gap-1',
+                      themePreference === 'system'
+                        ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
+                        : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
+                    )}
+                    onClick={() => {
+                      setThemePreference('system')
+                      setShowSettings(false)
+                    }}
+                  >
+                    <MonitorSmartphone size={14} />
+                    System
                   </button>
                 </div>
               </div>

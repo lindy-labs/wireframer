@@ -69,12 +69,12 @@ export function ActivityScreen({
       theme={theme}
     >
       <div className={cn('px-2 py-2', !isDesktop && 'pb-16')}>
-        <h1 className={cn('text-xl font-semibold tracking-tight mb-3', textPrimary)}>
+        <h1 className={cn('text-xl font-semibold tracking-tight mb-2', textPrimary)}>
           Activity
         </h1>
 
         {/* Filter tabs */}
-        <div className="flex gap-1 mb-3 overflow-x-auto no-scrollbar">
+        <div className="flex gap-1 mb-2 overflow-x-auto no-scrollbar">
           {filters.map((f) => (
             <Button
               key={f.id}
@@ -100,36 +100,37 @@ export function ActivityScreen({
             </Button>
           </div>
         ) : (
-          <div className="space-y-1">
+          <div className="space-y-2">
             {filteredHistory.map((item) => (
               <Card
                 key={item.id}
                 theme={theme}
                 onClick={() => onSelectHistoryItem(item)}
               >
-                <div className="flex items-start justify-between">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className={cn('font-medium', textPrimary)}>{item.name}</h3>
-                      <Pill 
-                        active={item.status === 'completed'} 
-                        theme={theme}
-                        className={item.status === 'failed' ? 'bg-red-500/10 text-red-500' : item.status === 'cancelled' ? 'bg-dark-700 text-dark-300' : ''}
-                      >
-                        {item.status.charAt(0).toUpperCase() + item.status.slice(1)}
-                      </Pill>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span className={cn('text-xs', textSecondary)}>{item.date}</span>
-                      <span className={cn('text-xs', textSecondary)}>{item.duration}</span>
-                    </div>
+                {/* Top row: name + status */}
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className={cn('text-sm font-medium', textPrimary)}>{item.name}</h3>
+                  <Pill 
+                    active={item.status === 'completed'} 
+                    theme={theme}
+                    className={cn(item.status === 'failed' ? 'bg-red-500/10 text-red-500' : item.status === 'cancelled' ? (theme === 'dark' ? 'bg-dark-700 text-dark-300' : 'bg-light-700 text-light-400') : '')}
+                  >
+                    {item.status.charAt(0).toUpperCase() + item.status.slice(1)}
+                  </Pill>
+                </div>
+
+                {/* Value */}
+                <p className={cn('text-xl font-semibold mb-2', getPnlColor(item.pnl))}>
+                  {item.pnl}
+                </p>
+
+                {/* Bottom row: metadata + arrow */}
+                <div className={cn('flex items-center justify-between pt-2 border-t', border)}>
+                  <div className={cn('flex items-center gap-3 text-xs', textSecondary)}>
+                    <span>{item.date}</span>
+                    <span>{item.duration}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className={cn('text-sm font-medium', getPnlColor(item.pnl))}>
-                      {item.pnl}
-                    </span>
-                    <ChevronRight size={16} className={textSecondary} strokeWidth={1.5} />
-                  </div>
+                  <ChevronRight size={14} className={textSecondary} strokeWidth={1.5} />
                 </div>
               </Card>
             ))}

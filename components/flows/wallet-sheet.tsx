@@ -109,7 +109,7 @@ export function WalletSheet({ onClose, onDisconnect, variant = 'sheet', theme = 
         </div>
 
         {/* Content */}
-        <div className="p-2 space-y-3">
+        <div className="p-2 space-y-2">
           {/* Address Card */}
           <Card theme={theme}>
             <div className="flex items-center justify-between mb-2">

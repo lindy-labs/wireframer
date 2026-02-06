@@ -47,12 +47,12 @@ export function LandingScreen({ onConnect, onExplore, theme = 'dark', isDesktop 
               <h1 className={cn('text-[40px] font-semibold tracking-tight mb-2 leading-tight', textPrimary)}>
                 Automate your<br />DeFi strategies
               </h1>
-              <p className={cn('text-sm mb-4 max-w-[320px]', textSecondary)}>
+              <p className={cn('text-sm mb-3 max-w-[320px]', textSecondary)}>
                 Set up automated strategies that work while you sleep. Compound yields, DCA, and more.
               </p>
 
               {/* Protocol logos */}
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex items-center gap-2 mb-3">
                 {PROTOCOLS.map((protocol) => (
                   <div
                     key={protocol.name}
@@ -79,7 +79,7 @@ export function LandingScreen({ onConnect, onExplore, theme = 'dark', isDesktop 
               </div>
 
               {/* Stats */}
-              <div className={cn('flex gap-6 mt-6 pt-6 border-t', theme === 'dark' ? 'border-dark-700' : 'border-light-700')}>
+              <div className={cn('flex gap-4 mt-4 pt-4 border-t', theme === 'dark' ? 'border-dark-700' : 'border-light-700')}>
                 {[
                   { value: '$2.4M', label: 'Total Volume' },
                   { value: '12.4%', label: 'Avg. APY' },
@@ -112,12 +112,9 @@ export function LandingScreen({ onConnect, onExplore, theme = 'dark', isDesktop 
       <div className="flex-1 flex flex-col items-center justify-center px-4 text-center">
         {/* Replace with: <img src="/images/logo.svg" alt="Spells" className="h-6 mb-3" /> */}
         <h1 className={cn('text-2xl font-semibold tracking-tight mb-1', textPrimary)}>
-          Spells
+          It's not magic, but it feels magical
         </h1>
-        <p className={cn('text-sm mb-1', textSecondary)}>
-          Automate your DeFi
-        </p>
-        <p className={cn('text-xs mb-4 max-w-[240px]', textSecondary)}>
+        <p className={cn('text-xs mb-3 max-w-[240px]', textSecondary)}>
           Set up automated strategies that work while you sleep.
         </p>
         <div className="flex flex-col gap-2 w-full max-w-[180px]">
@@ -125,7 +122,7 @@ export function LandingScreen({ onConnect, onExplore, theme = 'dark', isDesktop 
             Connect Wallet
           </Button>
           {onExplore && (
-            <Button onClick={onExplore} variant="ghost" size="default" theme={theme} className="w-full">
+            <Button onClick={onExplore} variant="secondary" size="default" theme={theme} className="w-full">
               Explore Spells
             </Button>
           )}
@@ -133,7 +130,7 @@ export function LandingScreen({ onConnect, onExplore, theme = 'dark', isDesktop 
       </div>
 
       <div className="px-4 pb-4">
-        <div className="flex justify-center gap-4">
+        <div className="flex justify-center gap-3">
           {[
             { value: '$2.4M', label: 'TVL' },
             { value: '12.4%', label: 'APY' },

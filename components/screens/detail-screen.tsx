@@ -90,10 +90,10 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
     const stepNumBg = theme === 'dark' ? 'bg-dark-700' : 'bg-light-700'
     return (
       <Card theme={theme}>
-        <h3 className={cn('text-sm font-medium mb-3', textPrimary)}>How it works</h3>
-        <div className="space-y-3">
+        <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>How it works</h3>
+        <div className="space-y-2">
           {steps.map((step, i) => (
-            <div key={i} className="flex items-start gap-3">
+            <div key={i} className="flex items-start gap-2">
               <div className={cn('w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-medium', stepNumBg, textPrimary)}>
                 {i + 1}
               </div>
@@ -187,7 +187,7 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
 
   const SidebarContent = () => (
     <>
-      <Card theme={theme} className="mb-3">
+      <Card theme={theme} className="mb-2">
         <div className="space-y-1">
           <div className="flex justify-between text-sm">
             <span className={textSecondary}>Est. APY</span>
@@ -243,7 +243,7 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
             </IconButton>
           </div>
         </div>
-        <p className={cn('text-sm mb-3 pl-8', textSecondary)}>{spell.description}</p>
+        <p className={cn('text-sm mb-2 pl-8', textSecondary)}>{spell.description}</p>
 
         {/* Content */}
         <div className="space-y-1">

@@ -61,7 +61,7 @@ export function SpellSummaryScreen({
     >
       <div className={cn('px-2 py-2', !isDesktop && 'pb-20')}>
         {/* Header */}
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <IconButton variant="ghost" size="sm" theme={theme} onClick={() => onNavigate('activity')}>
               <ChevronLeft size={16} strokeWidth={1.5} />
@@ -80,8 +80,8 @@ export function SpellSummaryScreen({
         </div>
 
         {/* Summary Card */}
-        <Card theme={theme} className="mb-3">
-          <div className="text-center mb-4">
+        <Card theme={theme} className="mb-2">
+          <div className="text-center mb-2">
             <p className={cn('text-sm mb-1', textSecondary)}>Total P&L</p>
             <p className={cn('text-3xl font-semibold', getPnlColor(spell.pnl))}>
               {spell.pnl}
@@ -91,7 +91,7 @@ export function SpellSummaryScreen({
             </p>
           </div>
 
-          <div className={cn('grid grid-cols-2 gap-3 pt-3 border-t', border)}>
+          <div className={cn('grid grid-cols-2 gap-2 pt-2 border-t', border)}>
             <Stat label="Entry amount" value={`$${spell.entryAmount}`} theme={theme} />
             <Stat label="Exit amount" value={`$${spell.exitAmount}`} theme={theme} />
             <Stat label="Duration" value={spell.duration} theme={theme} />
@@ -100,8 +100,8 @@ export function SpellSummaryScreen({
         </Card>
 
         {/* Details */}
-        <Card theme={theme} className="mb-3">
-          <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Details</h3>
+        <Card theme={theme} className="mb-2">
+          <h3 className={cn('text-sm font-medium mb-1', textPrimary)}>Details</h3>
           <div className="space-y-1">
             {[
               { label: 'Asset', value: spell.asset },
@@ -118,8 +118,8 @@ export function SpellSummaryScreen({
         </Card>
 
         {/* Execution History */}
-        <Card theme={theme} className="mb-3">
-          <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Execution History</h3>
+        <Card theme={theme} className="mb-2">
+          <h3 className={cn('text-sm font-medium mb-1', textPrimary)}>Execution History</h3>
           <div className="space-y-1">
             {EXECUTION_HISTORY.map((log, i) => (
               <div key={i} className={cn('flex items-center justify-between py-1', i < EXECUTION_HISTORY.length - 1 && `border-b ${border}`)}>

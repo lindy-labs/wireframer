@@ -60,14 +60,14 @@ export function ConfigSheet({
   return (
     <Sheet onClose={onClose} variant={variant} theme={theme}>
       <div className="px-2 pb-6">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-2">
           <h2 className={cn('text-xl font-semibold', textPrimary)}>{spell?.name || 'Configure'}</h2>
           <Button variant="ghost" size="icon" onClick={onClose} theme={theme} className="h-[36px] w-[36px]">
             <X size={24} strokeWidth={1.5} />
           </Button>
         </div>
 
-        <div className="mb-3">
+        <div className="mb-2">
           <div className="flex items-center justify-between mb-1">
             <label className={cn('text-sm', textSecondary)}>Amount</label>
             <span className={cn('text-sm', textMuted)}>Balance: {BALANCE.toLocaleString()} {spell?.asset?.split(' ')[0] || 'USDC'}</span>
@@ -109,8 +109,8 @@ export function ConfigSheet({
           </div>
         </div>
 
-        <Card theme={theme} className="mb-3">
-          <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Preview</h3>
+        <Card theme={theme} className="mb-2">
+          <h3 className={cn('text-sm font-medium mb-1', textPrimary)}>Preview</h3>
           <div className="space-y-1">
             <div className="flex justify-between text-sm">
               <span className={textSecondary}>You'll deposit</span>
@@ -123,8 +123,8 @@ export function ConfigSheet({
           </div>
         </Card>
 
-        <Card theme={theme} className="mb-3">
-          <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Fees</h3>
+        <Card theme={theme} className="mb-2">
+          <h3 className={cn('text-sm font-medium mb-1', textPrimary)}>Fees</h3>
           <div className="space-y-1">
             <div className="flex justify-between text-sm">
               <span className={textSecondary}>Spell fee (0.1%)</span>

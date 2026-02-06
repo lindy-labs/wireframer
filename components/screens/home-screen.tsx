@@ -1,7 +1,7 @@
 'use client'
 
-import { ChevronRight, Zap, TrendingUp, Heart } from 'lucide-react'
-import { Card, Stat, Button, Layout, Pill } from '@/components/ui'
+import { ChevronRight, Zap, Heart } from 'lucide-react'
+import { Card, Button, Layout, Pill } from '@/components/ui'
 import { SPELLS, ACTIVE_SPELLS, type Spell, type ActiveSpell } from '@/lib/data'
 import { cn } from '@/lib/utils'
 
@@ -57,29 +57,26 @@ export function HomeScreen({ onNavigate, onSelectSpell, onSelectActiveSpell, onC
             </Button>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2">
             {/* Portfolio Summary */}
             <Card theme={theme}>
-              <div className="flex items-center justify-between mb-2">
-                <span className={cn('text-sm', textSecondary)}>Total Position</span>
-                <div className={cn('flex items-center gap-1 text-sm', textGreen)}>
-                  <TrendingUp size={14} strokeWidth={1.5} />
-                  <span>+{totalPercent}%</span>
-                </div>
+              <div className="flex items-center justify-between mb-0.5">
+                <span className={cn('text-xs', textSecondary)}>Total Position</span>
+                <span className={cn('text-xs', textGreen)}>+{totalPercent}%</span>
               </div>
-              <p className={cn('text-2xl font-semibold mb-3', textPrimary)}>
+              <p className={cn('text-2xl font-semibold mb-1', textPrimary)}>
                 ${totalValue.toLocaleString('en-US', { minimumFractionDigits: 2 })}
               </p>
-              <div className={cn('grid grid-cols-3 gap-2 pt-2 border-t', border)}>
-                <Stat label="Deposited" value={`$${totalDeposited.toLocaleString()}`} theme={theme} />
-                <Stat label="Earned" value={`+$${totalEarned.toFixed(2)}`} theme={theme} />
-                <Stat label="Spells" value={ACTIVE_SPELLS.length.toString()} theme={theme} />
+              <div className={cn('flex items-center gap-3 pt-1.5 border-t text-xs', border, textSecondary)}>
+                <span>Deposited ${totalDeposited.toLocaleString()}</span>
+                <span className="text-green-500">+${totalEarned.toFixed(2)}</span>
+                <span>{ACTIVE_SPELLS.length} spells</span>
               </div>
             </Card>
 
             {/* Active Spells */}
             <div>
-              <p className={cn('text-sm font-medium mb-2', textSecondary)}>Active Positions</p>
+              <p className={cn('text-sm font-medium mb-1', textSecondary)}>Active Positions</p>
               <div className="space-y-1">
                 {ACTIVE_SPELLS.map((spell) => (
                   <Card
@@ -92,21 +89,20 @@ export function HomeScreen({ onNavigate, onSelectSpell, onSelectActiveSpell, onC
                       }
                     }}
                   >
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <h3 className={cn('font-medium', textPrimary)}>{spell.name}</h3>
-                          <Pill active theme={theme}>{spell.apy} APY</Pill>
-                        </div>
-                        <p className={cn('text-xs', textSecondary)}>{spell.protocol}</p>
+                    <div className="flex items-center justify-between mb-1">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <h3 className={cn('text-sm font-medium truncate', textPrimary)}>{spell.name}</h3>
+                        <Pill active theme={theme} className="flex-shrink-0">{spell.apy}</Pill>
                       </div>
-                      <ChevronRight size={20} className={textSecondary} strokeWidth={1.5} />
+                      <div className="flex items-center gap-2 flex-shrink-0 ml-2">
+                        <span className={cn('text-sm font-medium', textPrimary)}>${spell.currentValue}</span>
+                        <ChevronRight size={14} className={textSecondary} strokeWidth={1.5} />
+                      </div>
                     </div>
-                    <div className={cn('grid grid-cols-4 gap-1 pt-2 border-t', border)}>
-                      <Stat label="Value" value={`$${spell.currentValue}`} theme={theme} />
-                      <Stat label="Deposited" value={`$${spell.deposited}`} theme={theme} />
-                      <Stat label="Earned" value={spell.earnedPercent} theme={theme} />
-                      <Stat label="Next" value={spell.nextRun} theme={theme} />
+                    <div className={cn('flex items-center gap-3 pt-2 border-t text-xs', border, textSecondary)}>
+                      <span>{spell.protocol}</span>
+                      <span>Deposited ${spell.deposited}</span>
+                      <span className="text-green-500">{spell.earnedPercent}</span>
                     </div>
                   </Card>
                 ))}
@@ -116,7 +112,7 @@ export function HomeScreen({ onNavigate, onSelectSpell, onSelectActiveSpell, onC
             {/* Favorited Spells */}
             {favoriteSpellIds.length > 0 && (
               <div>
-                <p className={cn('text-sm font-medium mb-2', textSecondary)}>
+                <p className={cn('text-sm font-medium mb-1', textSecondary)}>
                   <Heart size={12} className="inline mr-1 text-red-500" fill="currentColor" />
                   Saved Spells
                 </p>
@@ -130,12 +126,12 @@ export function HomeScreen({ onNavigate, onSelectSpell, onSelectActiveSpell, onC
                         onNavigate('detail')
                       }}
                     >
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <h3 className={cn('font-medium mb-0.5', textPrimary)}>{spell.name}</h3>
-                          <p className={cn('text-xs', textSecondary)}>{spell.description}</p>
+                      <div className="flex items-center justify-between">
+                        <div className="min-w-0">
+                          <h3 className={cn('text-sm font-medium truncate', textPrimary)}>{spell.name}</h3>
+                          <p className={cn('text-xs truncate', textSecondary)}>{spell.description}</p>
                         </div>
-                        <ChevronRight size={20} className={textSecondary} strokeWidth={1.5} />
+                        <ChevronRight size={14} className={cn('flex-shrink-0 ml-2', textSecondary)} strokeWidth={1.5} />
                       </div>
                     </Card>
                   ))}

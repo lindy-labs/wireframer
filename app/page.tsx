@@ -14,6 +14,8 @@ import {
   PendingScreen,
   SuccessScreen,
   FailedScreen,
+  ConnectionErrorScreen,
+  NetworkErrorScreen,
   PauseConfirmationSheet,
   CancelConfirmationSheet,
   WalletSheet,
@@ -157,7 +159,10 @@ export default function PrototypePage() {
   const handleApprove = () => setFlowState('pending')
   const handleComplete = () => setFlowState('success')
   const handleFail = () => setFlowState('failed')
+  const handleNetworkError = () => setFlowState('network-error')
+  const handleConnectionError = () => setFlowState('connect-error')
   const handleRetry = () => setFlowState('pending')
+  const handleRetryConnect = () => setFlowState('connect')
   const handleDone = () => {
     setFlowState(null)
     setScreen('home')
@@ -367,8 +372,8 @@ export default function PrototypePage() {
             {/* Journey Step Navigation */}
             {activeJourney && (
               <div className={cn(
-                'flex items-center gap-1 px-2 py-1 rounded-pill',
-                viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
+                'flex items-center gap-0.5 px-1 py-1.5 rounded-pill text-sm',
+                viewerMode === 'dark' ? 'bg-dark-800' : 'bg-white'
               )}>
                 <button
                   onClick={() => {
@@ -382,15 +387,15 @@ export default function PrototypePage() {
                   }}
                   disabled={journeyStepIndex === 0}
                   className={cn(
-                    'p-1 rounded transition-colors',
+                    'p-0.5 rounded-full transition-colors',
                     journeyStepIndex === 0
                       ? 'opacity-30 cursor-not-allowed'
                       : viewerMode === 'dark' ? 'hover:bg-dark-700 text-dark-300' : 'hover:bg-light-700 text-light-500'
                   )}
                 >
-                  <ChevronLeft size={14} />
+                  <ChevronLeft size={12} />
                 </button>
-                <span className={cn('text-xs px-2 min-w-[60px] text-center', viewerMode === 'dark' ? 'text-white' : 'text-black')}>
+                <span className={cn('text-xs px-1 min-w-[40px] text-center', viewerMode === 'dark' ? 'text-white' : 'text-black')}>
                   {journeyStepIndex + 1} / {activeJourney.steps.length}
                 </span>
                 <button
@@ -405,13 +410,13 @@ export default function PrototypePage() {
                   }}
                   disabled={journeyStepIndex === activeJourney.steps.length - 1}
                   className={cn(
-                    'p-1 rounded transition-colors',
+                    'p-0.5 rounded-full transition-colors',
                     journeyStepIndex === activeJourney.steps.length - 1
                       ? 'opacity-30 cursor-not-allowed'
                       : viewerMode === 'dark' ? 'hover:bg-dark-700 text-dark-300' : 'hover:bg-light-700 text-light-500'
                   )}
                 >
-                  <ChevronRight size={14} />
+                  <ChevronRight size={12} />
                 </button>
               </div>
             )}
@@ -708,7 +713,7 @@ export default function PrototypePage() {
                     onClick={() => setShowScreenPicker(!showScreenPicker)}
                     className={cn(
                       'flex items-center gap-2 px-2 py-1.5 rounded-pill text-sm font-medium transition-colors',
-                      viewerMode === 'dark' ? 'bg-dark-800 text-white hover:bg-dark-700' : 'bg-light-800 text-black hover:bg-light-700'
+                      viewerMode === 'dark' ? 'bg-black text-white hover:bg-dark-800' : 'bg-white text-black hover:bg-light-800'
                     )}
                   >
                     <span>{formatDisplayName(flowState || selectedComponent || screen)}</span>
@@ -1048,6 +1053,8 @@ export default function PrototypePage() {
                   />
                 )}
                 {flowState === 'failed' && <FailedScreen onRetry={handleRetry} onCancel={handleCancel} theme={viewerMode} />}
+                {flowState === 'connect-error' && <ConnectionErrorScreen onRetry={handleRetryConnect} onCancel={handleCancel} theme={viewerMode} />}
+                {flowState === 'network-error' && <NetworkErrorScreen onRetry={handleRetry} theme={viewerMode} />}
                 {flowState === 'pause-confirm' && (
                   <PauseConfirmationSheet
                     spellName={selectedActiveSpell.name}
@@ -1119,56 +1126,71 @@ export default function PrototypePage() {
           )}
           </div>
 
-          {/* Notes Sidebar */}
+          {/* Floating Notes Cards */}
           {showNotes && (
-            <div className={cn(
-              'w-[280px] flex-shrink-0 border-l p-2 overflow-auto',
-              viewerMode === 'dark' ? 'bg-dark-900 border-dark-700' : 'bg-light-900 border-light-700'
-            )}>
-              <h2 className={cn('text-sm font-medium mb-3', viewerMode === 'dark' ? 'text-white' : 'text-black')}>
-                Notes
-              </h2>
-
-              {/* Design Goal */}
-              <div className="mb-4">
-                <h3 className={cn('text-xs font-medium mb-2', viewerMode === 'dark' ? 'text-amber-400' : 'text-amber-600')}>
-                  Design Goal
-                </h3>
+            <div className="absolute top-14 right-4 z-30 flex flex-col items-end gap-2 w-[240px]">
+              {/* Design Goal Card */}
+              <div className={cn(
+                'w-full rounded-xl shadow-lg p-2 transition-all',
+                viewerMode === 'dark' ? 'bg-dark-900 border border-dark-700' : 'bg-white border border-light-700'
+              )}>
+                <div className="flex items-center gap-1.5 mb-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                  <h3 className={cn('text-xs font-medium', viewerMode === 'dark' ? 'text-amber-400' : 'text-amber-600')}>
+                    Design Goal
+                  </h3>
+                </div>
                 {Array.isArray(currentNotes.designGoal) ? (
-                  <ul className={cn('text-sm space-y-1', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-400')}>
+                  <ul className={cn('text-xs space-y-0.5 list-disc pl-4', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-300')}>
                     {currentNotes.designGoal.map((item: string, i: number) => (
-                      <li key={i} className="flex gap-2">
-                        <span className="text-amber-500">•</span>
-                        <span>{item}</span>
-                      </li>
+                      <li key={i}>{item}</li>
                     ))}
                   </ul>
                 ) : (
-                  <p className={cn('text-sm', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-400')}>
+                  <p className={cn('text-xs', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-300')}>
                     {currentNotes.designGoal || 'No notes yet'}
                   </p>
                 )}
               </div>
 
-              {/* Engineering Notes */}
-              <div>
-                <h3 className={cn('text-xs font-medium mb-2', viewerMode === 'dark' ? 'text-green-400' : 'text-green-600')}>
-                  Constraints
-                </h3>
+              {/* Constraints Card */}
+              <div className={cn(
+                'w-full rounded-xl shadow-lg p-2 transition-all',
+                viewerMode === 'dark' ? 'bg-dark-900 border border-dark-700' : 'bg-white border border-light-700'
+              )}>
+                <div className="flex items-center gap-1.5 mb-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                  <h3 className={cn('text-xs font-medium', viewerMode === 'dark' ? 'text-green-400' : 'text-green-600')}>
+                    Constraints
+                  </h3>
+                </div>
                 {Array.isArray(currentNotes.engineeringNotes) ? (
-                  <ul className={cn('text-sm space-y-1', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-400')}>
+                  <ul className={cn('text-xs space-y-0.5 list-disc pl-4', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-300')}>
                     {currentNotes.engineeringNotes.map((item: string, i: number) => (
-                      <li key={i} className="flex gap-2">
-                        <span className="text-green-500">•</span>
-                        <span>{item}</span>
-                      </li>
+                      <li key={i}>{item}</li>
                     ))}
                   </ul>
                 ) : (
-                  <p className={cn('text-sm', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-400')}>
+                  <p className={cn('text-xs', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-300')}>
                     {currentNotes.engineeringNotes || 'No notes yet'}
                   </p>
                 )}
+              </div>
+
+              {/* Screen Info Card */}
+              <div className={cn(
+                'w-full rounded-xl shadow-lg p-2 transition-all',
+                viewerMode === 'dark' ? 'bg-dark-900 border border-dark-700' : 'bg-white border border-light-700'
+              )}>
+                <div className="flex items-center gap-1.5 mb-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                  <h3 className={cn('text-xs font-medium', viewerMode === 'dark' ? 'text-blue-400' : 'text-blue-600')}>
+                    Current Screen
+                  </h3>
+                </div>
+                <p className={cn('text-xs', viewerMode === 'dark' ? 'text-dark-200' : 'text-light-300')}>
+                  {formatDisplayName(flowState || screen)} • {viewportMode}
+                </p>
               </div>
             </div>
           )}

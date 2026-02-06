@@ -30,7 +30,7 @@ export function PreviewSheet({ spell, amount, onClose, onCast, variant = 'sheet'
   return (
     <Sheet onClose={onClose} variant={variant} theme={theme}>
       <div className="px-2 pb-6">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-2">
           <h2 className={cn('text-xl font-semibold', textPrimary)}>Review</h2>
           <Button variant="ghost" size="icon" onClick={onClose} theme={theme} className="h-[36px] w-[36px]">
             <X size={24} strokeWidth={1.5} />
@@ -49,14 +49,14 @@ export function PreviewSheet({ spell, amount, onClose, onCast, variant = 'sheet'
           ))}
         </Card>
 
-        <Card theme={theme} className="mb-3">
+        <Card theme={theme} className="mb-2">
           <div className="flex justify-between">
             <span className={cn('text-sm', textSecondary)}>Network fee</span>
             <span className={cn('text-sm', textPrimary)}>~$2.50</span>
           </div>
         </Card>
 
-        <p className={cn('text-xs text-center mb-3', textMuted)}>
+        <p className={cn('text-xs text-center mb-2', textMuted)}>
           By casting, you authorize automatic transactions. Cancel anytime.
         </p>
 

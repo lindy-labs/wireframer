@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { ShieldCheck, Loader2, Check, X } from 'lucide-react'
+import { ShieldCheck, Loader2, Check, X, WifiOff, AlertTriangle } from 'lucide-react'
 import { Card, Button, Pill } from '@/components/ui'
 import { type Spell } from '@/lib/data'
 import { cn } from '@/lib/utils'
@@ -24,11 +24,11 @@ function FullScreenState({ icon, iconBg, title, subtitle, children, theme = 'dar
   return (
     <div className={cn('min-h-full w-full flex items-center justify-center fade-in', bg)}>
       <div className="flex flex-col items-center px-4 w-full max-w-sm">
-        <div className={cn('w-8 h-8 rounded-pill flex items-center justify-center mb-3', iconBg || defaultIconBg)}>
+        <div className={cn('w-8 h-8 rounded-pill flex items-center justify-center mb-2', iconBg || defaultIconBg)}>
           {icon}
         </div>
-        <h2 className={cn('text-xl font-semibold mb-1', textPrimary)}>{title}</h2>
-        <p className={cn('text-center text-sm mb-4', textSecondary)}>{subtitle}</p>
+        <h2 className={cn('text-xl font-semibold mb-0.5', textPrimary)}>{title}</h2>
+        <p className={cn('text-center text-sm mb-3', textSecondary)}>{subtitle}</p>
         {children}
       </div>
     </div>
@@ -123,7 +123,6 @@ export function SuccessScreen({ spell, amount, onDone, onCastAnother, theme = 'd
           </div>
         </div>
       </Card>
-      <button className="text-xs text-blue-500 mb-4">View on Explorer →</button>
       <div className="w-full space-y-1">
         <Button onClick={onDone} className="w-full" theme={theme}>
           View in Spellbook
@@ -133,6 +132,9 @@ export function SuccessScreen({ spell, amount, onDone, onCastAnother, theme = 'd
             Cast Another
           </Button>
         )}
+        <Button variant="ghost" className="w-full" theme={theme}>
+          View on Explorer
+        </Button>
       </div>
     </FullScreenState>
   )
@@ -173,6 +175,70 @@ export function FailedScreen({ onRetry, onCancel, errorType = 'reverted', theme 
           Cancel
         </Button>
       </div>
+    </FullScreenState>
+  )
+}
+
+// Connection Error Screen - for wallet connection failures
+interface ConnectionErrorScreenProps {
+  onRetry: () => void
+  onCancel: () => void
+  errorType?: 'rejected' | 'timeout' | 'unsupported' | 'locked'
+  theme?: 'dark' | 'light'
+}
+
+const CONNECTION_ERROR_MESSAGES = {
+  rejected: 'Connection request was rejected',
+  timeout: 'Connection timed out. Please try again',
+  unsupported: 'This wallet is not supported',
+  locked: 'Wallet is locked. Please unlock and try again',
+}
+
+export function ConnectionErrorScreen({ onRetry, onCancel, errorType = 'rejected', theme = 'dark' }: ConnectionErrorScreenProps) {
+  const iconBg = 'bg-amber-500'
+  const iconColor = 'text-white'
+
+  return (
+    <FullScreenState
+      icon={<AlertTriangle size={32} className={iconColor} strokeWidth={1.5} />}
+      iconBg={iconBg}
+      title="Connection Failed"
+      subtitle={CONNECTION_ERROR_MESSAGES[errorType]}
+      theme={theme}
+    >
+      <div className="w-full space-y-1">
+        <Button onClick={onRetry} className="w-full" theme={theme}>
+          Try Again
+        </Button>
+        <Button variant="ghost" className="w-full" onClick={onCancel} theme={theme}>
+          Cancel
+        </Button>
+      </div>
+    </FullScreenState>
+  )
+}
+
+// Network Error Screen - for network connectivity issues
+interface NetworkErrorScreenProps {
+  onRetry: () => void
+  theme?: 'dark' | 'light'
+}
+
+export function NetworkErrorScreen({ onRetry, theme = 'dark' }: NetworkErrorScreenProps) {
+  const iconBg = theme === 'dark' ? 'bg-dark-700' : 'bg-light-700'
+  const iconColor = theme === 'dark' ? 'text-white' : 'text-black'
+
+  return (
+    <FullScreenState
+      icon={<WifiOff size={32} className={iconColor} strokeWidth={1.5} />}
+      iconBg={iconBg}
+      title="No Connection"
+      subtitle="Please check your internet connection and try again"
+      theme={theme}
+    >
+      <Button onClick={onRetry} className="w-full" theme={theme}>
+        Retry
+      </Button>
     </FullScreenState>
   )
 }

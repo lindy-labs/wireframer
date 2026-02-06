@@ -51,7 +51,7 @@ export function SpellManagementScreen({
     >
       <div className={cn('px-2 py-2', !isDesktop && 'pb-32')}>
         {/* Header */}
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <IconButton variant="ghost" size="sm" theme={theme} onClick={() => onNavigate('home')}>
               <ChevronLeft size={16} strokeWidth={1.5} />
@@ -67,7 +67,7 @@ export function SpellManagementScreen({
 
         {/* Paused banner */}
         {isPaused && (
-          <div className={cn('rounded-card p-3 mb-3 bg-amber-500/10')}>
+          <div className={cn('rounded-card p-2 mb-2 bg-amber-500/10')}>
             <p className="text-sm text-amber-500">
               This spell is paused. No new executions will run.
             </p>
@@ -75,19 +75,19 @@ export function SpellManagementScreen({
         )}
 
         {/* Performance */}
-        <Card theme={theme} className="mb-3">
+        <Card theme={theme} className="mb-2">
           <div className="flex items-baseline justify-between mb-1">
             <span className={cn('text-sm', textSecondary)}>Current Value</span>
             <div className="flex items-center gap-1">
               <span className={cn('text-xs', textGreen)}>{spell.earnedPercent}</span>
             </div>
           </div>
-          <p className={cn('text-2xl font-semibold mb-3', textPrimary)}>
+          <p className={cn('text-2xl font-semibold mb-2', textPrimary)}>
             ${spell.currentValue}
           </p>
           
           {/* Chart placeholder */}
-          <div className={cn('h-24 rounded-lg mb-3 flex items-center justify-center', theme === 'dark' ? 'bg-dark-800' : 'bg-light-800')}>
+          <div className={cn('h-24 rounded-lg mb-2 flex items-center justify-center', theme === 'dark' ? 'bg-dark-800' : 'bg-light-800')}>
             <span className={cn('text-xs', textSecondary)}>Performance chart</span>
           </div>
 
@@ -108,8 +108,8 @@ export function SpellManagementScreen({
         </Card>
 
         {/* Position Details */}
-        <Card theme={theme} className="mb-3">
-          <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Position Details</h3>
+        <Card theme={theme} className="mb-2">
+          <h3 className={cn('text-sm font-medium mb-1', textPrimary)}>Position Details</h3>
           <div className="space-y-1">
             {[
               { label: 'Entry amount', value: `$${spell.deposited}` },
@@ -128,8 +128,8 @@ export function SpellManagementScreen({
         </Card>
 
         {/* Execution Log */}
-        <Card theme={theme} className="mb-3">
-          <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Recent Executions</h3>
+        <Card theme={theme} className="mb-2">
+          <h3 className={cn('text-sm font-medium mb-1', textPrimary)}>Recent Executions</h3>
           <div className="space-y-1">
             {EXECUTION_LOG.map((log, i) => (
               <div key={i} className={cn('flex items-center justify-between py-1', i < EXECUTION_LOG.length - 1 && `border-b ${border}`)}>

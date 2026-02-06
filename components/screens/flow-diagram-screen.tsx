@@ -110,6 +110,14 @@ const DEFAULT_NODES: FlowNode[] = [
   // Failure path
   { id: 'failed', label: 'Failed + Retry', type: 'screen', x: 1890, y: 220, screen: 'detail', flow: 'failed' },
   { id: 'tap-retry', label: 'Tap Retry', type: 'action', x: 2020, y: 220 },
+  
+  // Network error path (from pending)
+  { id: 'network-error', label: 'Network Error', type: 'screen', x: 1760, y: 310, screen: 'detail', flow: 'network-error' },
+  { id: 'retry-network', label: 'Tap Retry', type: 'action', x: 1630, y: 310 },
+  
+  // Connection error path (from connect wallet)
+  { id: 'connect-error', label: 'Connection\nError', type: 'screen', x: 830, y: 280, screen: 'landing', flow: 'connect-error' },
+  { id: 'retry-connect', label: 'Tap Retry', type: 'action', x: 830, y: 380 },
 ]
 
 const DEFAULT_CONNECTIONS: FlowConnection[] = [
@@ -146,6 +154,16 @@ const DEFAULT_CONNECTIONS: FlowConnection[] = [
   { from: 'success-check', to: 'failed', label: 'No', color: '#ef4444' },
   { from: 'failed', to: 'tap-retry', color: '#f97316' },
   { from: 'tap-retry', to: 'pending', color: '#f97316' },
+  
+  // Network error path
+  { from: 'pending', to: 'network-error', label: 'Timeout', color: '#ef4444' },
+  { from: 'network-error', to: 'retry-network', color: '#f97316' },
+  { from: 'retry-network', to: 'pending', color: '#f97316' },
+  
+  // Connection error path
+  { from: 'connect-wallet', to: 'connect-error', label: 'Fail', color: '#ef4444' },
+  { from: 'connect-error', to: 'retry-connect', color: '#f97316' },
+  { from: 'retry-connect', to: 'connect-wallet', color: '#f97316' },
 ]
 
 function ScreenNode({ node, isActive, onClick, theme }: { node: FlowNode; isActive: boolean; onClick: () => void; theme: 'dark' | 'light' }) {

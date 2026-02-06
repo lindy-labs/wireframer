@@ -149,6 +149,7 @@ export const CORE_SCREENS = [
 
 export const CONNECTING_FLOW = [
   { id: "connect", label: "Connect Wallet" },
+  { id: "connect-error", label: "Connection Error" },
 ]
 
 export const CASTING_FLOW = [
@@ -158,6 +159,7 @@ export const CASTING_FLOW = [
   { id: "pending", label: "Pending" },
   { id: "success", label: "Success" },
   { id: "failed", label: "Failed" },
+  { id: "network-error", label: "Network Error" },
 ]
 
 // Keep these for backwards compatibility
@@ -265,6 +267,28 @@ export const USER_JOURNEYS = [
       { screen: "detail", flow: "pending", label: "Pending" },
       { screen: "detail", flow: "failed", label: "Failed" },
       { screen: "detail", flow: "pending", label: "Retry Pending" },
+      { screen: "detail", flow: "success", label: "Success" },
+    ],
+  },
+  {
+    id: "connection-error",
+    label: "Connection Error",
+    description: "Handle wallet connection failure",
+    steps: [
+      { screen: "landing", flow: "connect", label: "Connect Wallet" },
+      { screen: "landing", flow: "connect-error", label: "Connection Error" },
+      { screen: "landing", flow: "connect", label: "Retry Connect" },
+      { screen: "home-empty", flow: null, label: "Connected" },
+    ],
+  },
+  {
+    id: "network-error",
+    label: "Network Error",
+    description: "Handle network connectivity issues",
+    steps: [
+      { screen: "detail", flow: "pending", label: "Pending" },
+      { screen: "detail", flow: "network-error", label: "Network Error" },
+      { screen: "detail", flow: "pending", label: "Retry" },
       { screen: "detail", flow: "success", label: "Success" },
     ],
   },

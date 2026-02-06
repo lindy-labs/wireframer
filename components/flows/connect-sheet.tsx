@@ -20,7 +20,7 @@ export function ConnectSheet({ onClose, onConnect, variant = 'sheet', theme = 'd
 
   return (
     <Sheet onClose={onClose} variant={variant} theme={theme}>
-      <div className={cn('px-2', variant === 'modal' ? 'py-3' : 'pb-6')}>
+      <div className={cn('px-2', variant === 'modal' ? 'py-2' : 'pb-6')}>
         <div className="flex items-center justify-between mb-3">
           <h2 className={cn('text-xl font-semibold', textPrimary)}>Connect Wallet</h2>
           <IconButton variant="ghost" size="sm" onClick={onClose} theme={theme}>

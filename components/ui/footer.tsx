@@ -22,7 +22,7 @@ export function Footer({ theme = 'dark', onNavigate }: FooterProps) {
 
   return (
     <footer
-      className={cn('px-4 py-3 border-t', bg, border)}
+      className={cn('px-4 py-2 border-t', bg, border)}
       data-component="Footer"
       data-file="components/ui/footer.tsx"
     >

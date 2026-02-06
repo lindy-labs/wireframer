@@ -35,7 +35,7 @@ export function CancelConfirmationSheet({
 
   return (
     <div className="absolute inset-0 z-50 flex items-end justify-center">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/5 backdrop-blur-sm" onClick={onClose} />
       <div
         className={cn(
           'relative w-full p-4 rounded-t-2xl',
@@ -59,7 +59,7 @@ export function CancelConfirmationSheet({
           This will unwind your position and return funds to your wallet. This may take a few minutes.
         </p>
 
-        <div className={cn('rounded-lg p-3 mb-4 space-y-2', detailBg)}>
+        <div className={cn('rounded-lg p-3 mb-4 space-y-1', detailBg)}>
           <div className="flex justify-between text-sm">
             <span className={textSecondary}>Current position</span>
             <span className={textPrimary}>{currentPosition}</span>
@@ -74,7 +74,7 @@ export function CancelConfirmationSheet({
           </div>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1">
           <Button 
             onClick={onConfirm} 
             className="w-full bg-red-500 hover:bg-red-600 text-white" 

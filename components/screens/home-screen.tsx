@@ -42,7 +42,7 @@ export function HomeScreen({ onNavigate, onSelectSpell, onSelectActiveSpell, onC
       isDesktop={isDesktop}
       theme={theme}
     >
-      <div className={cn('px-2 py-3', !isDesktop && 'pb-16')}>
+      <div className={cn('px-2 py-2', !isDesktop && 'pb-16')}>
         {isEmpty ? (
           <div className="flex flex-col items-center justify-center px-4 py-10">
             <div className={cn('w-8 h-8 rounded-pill flex items-center justify-center mb-3', iconBg)}>

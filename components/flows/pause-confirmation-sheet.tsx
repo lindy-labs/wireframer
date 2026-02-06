@@ -27,7 +27,7 @@ export function PauseConfirmationSheet({
 
   return (
     <div className="absolute inset-0 z-50 flex items-end justify-center">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/5 backdrop-blur-sm" onClick={onClose} />
       <div
         className={cn(
           'relative w-full p-4 rounded-t-2xl',
@@ -48,7 +48,7 @@ export function PauseConfirmationSheet({
           No new executions will run while paused. Your position remains open.
         </p>
 
-        <div className="space-y-2">
+        <div className="space-y-1">
           <Button onClick={onConfirm} className="w-full" theme={theme}>
             Pause Spell
           </Button>

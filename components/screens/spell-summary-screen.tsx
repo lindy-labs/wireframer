@@ -59,7 +59,7 @@ export function SpellSummaryScreen({
       isDesktop={isDesktop}
       theme={theme}
     >
-      <div className={cn('px-2 py-3', !isDesktop && 'pb-20')}>
+      <div className={cn('px-2 py-2', !isDesktop && 'pb-20')}>
         {/* Header */}
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
@@ -102,7 +102,7 @@ export function SpellSummaryScreen({
         {/* Details */}
         <Card theme={theme} className="mb-3">
           <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Details</h3>
-          <div className="space-y-2">
+          <div className="space-y-1">
             {[
               { label: 'Asset', value: spell.asset },
               { label: 'Protocol', value: spell.protocol },
@@ -120,7 +120,7 @@ export function SpellSummaryScreen({
         {/* Execution History */}
         <Card theme={theme} className="mb-3">
           <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Execution History</h3>
-          <div className="space-y-2">
+          <div className="space-y-1">
             {EXECUTION_HISTORY.map((log, i) => (
               <div key={i} className={cn('flex items-center justify-between py-1', i < EXECUTION_HISTORY.length - 1 && `border-b ${border}`)}>
                 <div>

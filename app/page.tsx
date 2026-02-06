@@ -22,6 +22,14 @@ import { SPELLS, SPELL_HISTORY, ACTIVE_SPELLS, CORE_SCREENS, CONNECTING_FLOW, CA
 import notesData from '@/lib/notes.json'
 import { cn } from '@/lib/utils'
 
+// Format ID to display name (capitalize, remove hyphens)
+function formatDisplayName(id: string): string {
+  return id
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+}
+
 function Toast({ message, onClose }: { message: string; onClose: () => void }) {
   useEffect(() => {
     const timer = setTimeout(onClose, 2000)
@@ -30,7 +38,7 @@ function Toast({ message, onClose }: { message: string; onClose: () => void }) {
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] animate-slide-up">
-      <div className="bg-dark-800 text-white px-3 py-2 rounded-pill shadow-xl flex items-center gap-2">
+      <div className="bg-dark-800 text-white px-2 py-2 rounded-pill shadow-xl flex items-center gap-2">
         <span className="text-sm font-medium">{message}</span>
       </div>
     </div>
@@ -221,13 +229,13 @@ export default function PrototypePage() {
       {/* Settings Modal */}
       {showSettings && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setShowSettings(false)} />
+          <div className="absolute inset-0 bg-black/5 backdrop-blur-sm" onClick={() => setShowSettings(false)} />
           <div className={cn(
-            'relative rounded-card p-3 w-[280px] shadow-xl',
+            'relative rounded-2xl p-2 w-[320px] shadow-xl',
             viewerMode === 'dark' ? 'bg-dark-900' : 'bg-white'
           )}>
             <div className="flex items-center justify-between mb-3">
-              <h2 className={cn('font-semibold', viewerMode === 'dark' ? 'text-white' : 'text-black')}>Settings</h2>
+              <h2 className={cn('font-medium', viewerMode === 'dark' ? 'text-white' : 'text-black')}>Settings</h2>
               <button
                 onClick={() => setShowSettings(false)}
                 className={cn('p-0.5 transition-colors', viewerMode === 'dark' ? 'text-dark-300 hover:text-white' : 'text-light-500 hover:text-black')}
@@ -242,7 +250,7 @@ export default function PrototypePage() {
                 <div className={cn('rounded-pill p-0.5 inline-flex', viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800')}>
                   <button
                     className={cn(
-                      'px-3 py-1.5 rounded-pill text-sm font-medium transition-colors flex items-center justify-center gap-1',
+                      'px-2 py-1.5 rounded-pill text-sm font-medium transition-colors flex items-center justify-center gap-1',
                       viewerMode === 'dark' ? 'bg-white text-black' : 'text-light-500'
                     )}
                     onClick={() => {
@@ -255,7 +263,7 @@ export default function PrototypePage() {
                   </button>
                   <button
                     className={cn(
-                      'px-3 py-1.5 rounded-pill text-sm font-medium transition-colors flex items-center justify-center gap-1',
+                      'px-2 py-1.5 rounded-pill text-sm font-medium transition-colors flex items-center justify-center gap-1',
                       viewerMode === 'light' ? 'bg-black text-white' : 'text-dark-300'
                     )}
                     onClick={() => {
@@ -276,13 +284,13 @@ export default function PrototypePage() {
       {/* Journey Picker Modal */}
       {showJourneyPicker && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/50" onClick={() => setShowJourneyPicker(false)} />
+          <div className="absolute inset-0 bg-black/5 backdrop-blur-sm" onClick={() => setShowJourneyPicker(false)} />
           <div className={cn(
-            'relative rounded-card p-4 w-[400px] max-h-[80vh] overflow-auto shadow-xl',
+            'relative rounded-2xl p-2 w-[400px] max-h-[80vh] overflow-auto shadow-xl',
             viewerMode === 'dark' ? 'bg-dark-900' : 'bg-white'
           )}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className={cn('font-semibold', viewerMode === 'dark' ? 'text-white' : 'text-black')}>User Journeys</h2>
+              <h2 className={cn('font-medium', viewerMode === 'dark' ? 'text-white' : 'text-black')}>User Journeys</h2>
               <button
                 onClick={() => setShowJourneyPicker(false)}
                 className={cn('p-0.5 transition-colors', viewerMode === 'dark' ? 'text-dark-300 hover:text-white' : 'text-light-500 hover:text-black')}
@@ -290,15 +298,15 @@ export default function PrototypePage() {
                 <X size={20} />
               </button>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-1">
               {USER_JOURNEYS.map((journey) => (
                 <button
                   key={journey.id}
                   className={cn(
-                    'w-full px-3 py-3 rounded-card text-left transition-colors',
+                    'w-full px-2 py-2 rounded-card text-left transition-colors',
                     activeJourney?.id === journey.id
                       ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
-                      : viewerMode === 'dark' ? 'bg-dark-800 text-dark-200 hover:bg-dark-700' : 'bg-light-800 text-light-600 hover:bg-light-700'
+                      : viewerMode === 'dark' ? 'bg-dark-800 text-dark-200 hover:bg-dark-700' : 'bg-light-800 text-black hover:bg-light-700'
                   )}
                   onClick={() => {
                     setActiveJourney(journey)
@@ -312,10 +320,7 @@ export default function PrototypePage() {
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium">{journey.label}</p>
-                      <p className={cn('text-xs mt-0.5', activeJourney?.id === journey.id ? 'opacity-70' : viewerMode === 'dark' ? 'text-dark-400' : 'text-light-500')}>
-                        {journey.description}
-                      </p>
+                      <p className="text-sm  font-medium">{journey.label}</p>
                     </div>
                     <span className={cn('text-xs', activeJourney?.id === journey.id ? 'opacity-70' : viewerMode === 'dark' ? 'text-dark-400' : 'text-light-500')}>
                       {journey.steps.length} steps
@@ -330,7 +335,7 @@ export default function PrototypePage() {
                   setActiveJourney(null)
                   setShowJourneyPicker(false)
                 }}
-                className={cn('w-full mt-3 px-3 py-2 rounded-card text-sm transition-colors', viewerMode === 'dark' ? 'text-dark-400 hover:text-white' : 'text-light-500 hover:text-black')}
+                className={cn('w-full mt-3 px-2 py-2 rounded-card text-sm transition-colors', viewerMode === 'dark' ? 'text-dark-400 hover:text-white' : 'text-light-500 hover:text-black')}
               >
                 Exit Journey Mode
               </button>
@@ -342,22 +347,21 @@ export default function PrototypePage() {
       {/* Prototype area - full width */}
       <div className="flex-1 flex flex-col">
         {/* Top bar - centered device switcher */}
-        <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center justify-between px-4 py-2">
           {/* Left side - Journey picker */}
           <div className="flex items-center gap-2 flex-1">
             {/* Journey Picker */}
             <button
               onClick={() => setShowJourneyPicker(true)}
               className={cn(
-                'flex items-center gap-2 px-3 py-1.5 rounded-pill text-sm font-medium transition-colors',
+                'flex items-center gap-1 px-2 py-1.5 rounded-pill text-sm font-medium transition-colors',
                 activeJourney
-                  ? 'bg-green-600 text-white hover:bg-green-500'
-                  : viewerMode === 'dark' ? 'bg-dark-800 text-dark-300 hover:bg-dark-700 hover:text-white' : 'bg-light-800 text-light-500 hover:bg-light-700'
+                  ? 'bg-black text-white hover:bg-grey-900'
+                  : viewerMode === 'dark' ? 'bg-dark-800 text-dark-300 hover:bg-dark-700 hover:text-white' : 'bg-white text-light-500 hover:bg-light-700'
               )}
             >
-              <Play size={12} />
               <span>{activeJourney ? activeJourney.label : 'Journeys'}</span>
-              <ChevronDown size={14} />
+              <ChevronDown size={12} />
             </button>
 
             {/* Journey Step Navigation */}
@@ -417,7 +421,7 @@ export default function PrototypePage() {
           <div
             className={cn(
               'inline-flex p-0.5 rounded-pill',
-              viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
+              viewerMode === 'dark' ? 'bg-dark-800' : 'bg-white'
             )}
           >
             <button
@@ -471,11 +475,11 @@ export default function PrototypePage() {
           </div>
 
           {/* Right side - Notes and Settings */}
-          <div className="flex items-center gap-2 flex-1 justify-end">
+          <div className="flex items-center gap-1 flex-1 justify-end">
             <div
               className={cn(
                 'inline-flex p-0.5 rounded-pill',
-                viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
+                viewerMode === 'dark' ? 'bg-dark-800' : 'bg-white'
               )}
             >
               <button
@@ -527,11 +531,11 @@ export default function PrototypePage() {
                   <button
                     onClick={() => setShowScreenPicker(!showScreenPicker)}
                     className={cn(
-                      'flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors',
+                      'flex items-center gap-2 px-2 py-1.5 rounded-pill text-sm font-medium transition-colors',
                       viewerMode === 'dark' ? 'bg-dark-800 text-white hover:bg-dark-700' : 'bg-light-800 text-black hover:bg-light-700'
                     )}
                   >
-                    <span>{selectedComponent}</span>
+                    <span>{formatDisplayName(selectedComponent)}</span>
                     <ChevronDown size={14} className={cn('transition-transform', showScreenPicker && 'rotate-180')} />
                   </button>
                   
@@ -546,12 +550,12 @@ export default function PrototypePage() {
                         {/* Segmented Controller */}
                         <div className={cn('p-2 border-b', viewerMode === 'dark' ? 'border-dark-700' : 'border-light-700')}>
                           <div className={cn(
-                            'inline-flex w-full rounded-full p-0.5',
+                            'inline-flex w-full rounded-pill p-0.5',
                             viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
                           )}>
                             <button
                               className={cn(
-                                'flex-1 px-3 py-1 rounded-full text-xs font-medium transition-colors',
+                                'flex-1 px-2 py-1 rounded-pill text-xs font-medium transition-colors',
                                 screenPickerTab === 'screens'
                                   ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
                                   : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
@@ -562,7 +566,7 @@ export default function PrototypePage() {
                             </button>
                             <button
                               className={cn(
-                                'flex-1 px-3 py-1 rounded-full text-xs font-medium transition-colors',
+                                'flex-1 px-2 py-1 rounded-pill text-xs font-medium transition-colors',
                                 screenPickerTab === 'components'
                                   ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
                                   : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
@@ -580,14 +584,14 @@ export default function PrototypePage() {
                             <>
                               {/* Core Screens */}
                               <div className="mb-2">
-                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                <p className={cn('text-sm font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
                                   Core Screens
                                 </p>
                                 {CORE_SCREENS.map((s) => (
                                   <button
                                     key={s.id}
                                     className={cn(
-                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      'w-full px-2 py-1.5 text-sm text-left transition-colors rounded-pill',
                                       screen === s.id && !flowState && !selectedComponent
                                         ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
                                         : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
@@ -604,14 +608,14 @@ export default function PrototypePage() {
                               
                               {/* Connecting Flow */}
                               <div className="mb-2">
-                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                <p className={cn('text-sm font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
                                   Connecting
                                 </p>
                                 {CONNECTING_FLOW.map((s) => (
                                   <button
                                     key={s.id}
                                     className={cn(
-                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      'w-full px-2 py-1.5 text-sm text-left transition-colors rounded-pill',
                                       flowState === s.id
                                         ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
                                         : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
@@ -628,14 +632,14 @@ export default function PrototypePage() {
                               
                               {/* Casting Flow */}
                               <div>
-                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                <p className={cn('text-sm font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
                                   Casting
                                 </p>
                                 {CASTING_FLOW.map((s) => (
                                   <button
                                     key={s.id}
                                     className={cn(
-                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      'w-full px-2 py-1.5 text-sm text-left transition-colors rounded-pill',
                                       flowState === s.id
                                         ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
                                         : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
@@ -657,7 +661,7 @@ export default function PrototypePage() {
                                 <button
                                   key={c.id}
                                   className={cn(
-                                    'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                    'w-full px-2 py-1.5 text-sm text-left transition-colors rounded-pill',
                                     selectedComponent === c.id
                                       ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
                                       : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
@@ -703,11 +707,11 @@ export default function PrototypePage() {
                   <button
                     onClick={() => setShowScreenPicker(!showScreenPicker)}
                     className={cn(
-                      'flex items-center gap-2 px-3 py-1.5 rounded-pill text-sm font-medium transition-colors',
+                      'flex items-center gap-2 px-2 py-1.5 rounded-pill text-sm font-medium transition-colors',
                       viewerMode === 'dark' ? 'bg-dark-800 text-white hover:bg-dark-700' : 'bg-light-800 text-black hover:bg-light-700'
                     )}
                   >
-                    <span>{flowState || selectedComponent || screen}</span>
+                    <span>{formatDisplayName(flowState || selectedComponent || screen)}</span>
                     <ChevronDown size={14} className={cn('transition-transform', showScreenPicker && 'rotate-180')} />
                   </button>
                   
@@ -727,7 +731,7 @@ export default function PrototypePage() {
                           )}>
                             <button
                               className={cn(
-                                'flex-1 px-3 py-1 rounded-pill text-xs font-medium transition-colors',
+                                'flex-1 px-2 py-1 rounded-pill text-xs font-medium transition-colors',
                                 screenPickerTab === 'screens'
                                   ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
                                   : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
@@ -738,7 +742,7 @@ export default function PrototypePage() {
                             </button>
                             <button
                               className={cn(
-                                'flex-1 px-3 py-1 rounded-pill text-xs font-medium transition-colors',
+                                'flex-1 px-2 py-1 rounded-pill text-xs font-medium transition-colors',
                                 screenPickerTab === 'components'
                                   ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
                                   : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
@@ -756,14 +760,14 @@ export default function PrototypePage() {
                             <>
                               {/* Core Screens */}
                               <div className="mb-2">
-                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                <p className={cn('text-sm font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
                                   Core Screens
                                 </p>
                                 {CORE_SCREENS.map((s) => (
                                   <button
                                     key={s.id}
                                     className={cn(
-                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      'w-full px-2 py-1.5 text-sm text-left transition-colors rounded-pill',
                                       screen === s.id && !flowState && !selectedComponent
                                         ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
                                         : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
@@ -780,14 +784,14 @@ export default function PrototypePage() {
                               
                               {/* Connecting Flow */}
                               <div className="mb-2">
-                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                <p className={cn('text-sm font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
                                   Connecting
                                 </p>
                                 {CONNECTING_FLOW.map((s) => (
                                   <button
                                     key={s.id}
                                     className={cn(
-                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      'w-full px-2 py-1.5 text-sm text-left transition-colors rounded-pill',
                                       flowState === s.id
                                         ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
                                         : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
@@ -804,14 +808,14 @@ export default function PrototypePage() {
                               
                               {/* Casting Flow */}
                               <div>
-                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                <p className={cn('text-sm font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
                                   Casting
                                 </p>
                                 {CASTING_FLOW.map((s) => (
                                   <button
                                     key={s.id}
                                     className={cn(
-                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      'w-full px-2 py-1.5 text-sm text-left transition-colors rounded-pill',
                                       flowState === s.id
                                         ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
                                         : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
@@ -833,7 +837,7 @@ export default function PrototypePage() {
                                 <button
                                   key={c.id}
                                   className={cn(
-                                    'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                    'w-full px-2 py-1.5 text-sm text-left transition-colors rounded-pill',
                                     selectedComponent === c.id
                                       ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
                                       : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
@@ -1080,7 +1084,7 @@ export default function PrototypePage() {
                       handleNavigate('landing')
                       setToast('Wallet disconnected')
                     }}
-                    variant={viewportMode === 'desktop' ? 'modal' : 'sheet'}
+                    variant={viewportMode === 'desktop' ? 'dropdown' : 'sheet'}
                     theme={viewerMode}
                   />
                 )}
@@ -1102,7 +1106,7 @@ export default function PrototypePage() {
                   onClick={copyToClipboard}
                   disabled={isExporting}
                   className={cn(
-                    'px-1 py-0.5 rounded-pill text-[10px] font-medium transition-colors disabled:opacity-50',
+                    'px-1 py-0.5 rounded-pill text-sm font-medium transition-colors disabled:opacity-50',
                     viewerMode === 'dark'
                       ? 'bg-dark-900 text-dark-200 hover:bg-dark-600'
                       : 'bg-light-700 text-light-400 hover:bg-light-600'
@@ -1118,10 +1122,10 @@ export default function PrototypePage() {
           {/* Notes Sidebar */}
           {showNotes && (
             <div className={cn(
-              'w-[280px] flex-shrink-0 border-l p-3 overflow-auto',
+              'w-[280px] flex-shrink-0 border-l p-2 overflow-auto',
               viewerMode === 'dark' ? 'bg-dark-900 border-dark-700' : 'bg-light-900 border-light-700'
             )}>
-              <h2 className={cn('text-sm font-semibold mb-3', viewerMode === 'dark' ? 'text-white' : 'text-black')}>
+              <h2 className={cn('text-sm font-medium mb-3', viewerMode === 'dark' ? 'text-white' : 'text-black')}>
                 Notes
               </h2>
 

@@ -204,7 +204,7 @@ export function ComponentShowcase({ componentId, theme = 'dark' }: ComponentShow
               <p className={cn('text-sm mb-2', textSecondary)}>
                 Sheets slide up from the bottom on mobile devices.
               </p>
-              <div className={cn('rounded-sheet p-3', sheetBg)}>
+              <div className={cn('rounded-sheet p-2', sheetBg)}>
                 <div className="flex justify-center pb-2">
                   <div className={cn('w-5 h-0.5 rounded-pill', theme === 'dark' ? 'bg-dark-500' : 'bg-light-500')} />
                 </div>
@@ -227,7 +227,7 @@ export function ComponentShowcase({ componentId, theme = 'dark' }: ComponentShow
               <p className={cn('text-sm mb-2', textSecondary)}>
                 Modals appear centered on desktop for better UX.
               </p>
-              <div className={cn('rounded-card p-3', sheetBg)}>
+              <div className={cn('rounded-card p-2', sheetBg)}>
                 <div className="flex items-center justify-between mb-2">
                   <span className={cn('text-xl font-semibold', textPrimary)}>Modal Title</span>
                   <IconButton variant="ghost" size="sm" theme={theme}>

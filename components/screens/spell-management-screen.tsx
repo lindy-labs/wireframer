@@ -49,7 +49,7 @@ export function SpellManagementScreen({
       isDesktop={isDesktop}
       theme={theme}
     >
-      <div className={cn('px-2 py-3', !isDesktop && 'pb-32')}>
+      <div className={cn('px-2 py-2', !isDesktop && 'pb-32')}>
         {/* Header */}
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
@@ -110,7 +110,7 @@ export function SpellManagementScreen({
         {/* Position Details */}
         <Card theme={theme} className="mb-3">
           <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Position Details</h3>
-          <div className="space-y-2">
+          <div className="space-y-1">
             {[
               { label: 'Entry amount', value: `$${spell.deposited}` },
               { label: 'Current position', value: `$${spell.currentValue}` },
@@ -130,7 +130,7 @@ export function SpellManagementScreen({
         {/* Execution Log */}
         <Card theme={theme} className="mb-3">
           <h3 className={cn('text-sm font-medium mb-2', textPrimary)}>Recent Executions</h3>
-          <div className="space-y-2">
+          <div className="space-y-1">
             {EXECUTION_LOG.map((log, i) => (
               <div key={i} className={cn('flex items-center justify-between py-1', i < EXECUTION_LOG.length - 1 && `border-b ${border}`)}>
                 <div>
@@ -149,7 +149,7 @@ export function SpellManagementScreen({
 
       {/* Fixed action buttons */}
       <div className={cn(
-        'px-2 pt-3 pb-4 space-y-2',
+        'px-2 pt-3 pb-4 space-y-1',
         !isDesktop && (theme === 'dark' 
           ? 'sticky bottom-0 bg-gradient-to-t from-dark-900 via-dark-900 to-transparent'
           : 'sticky bottom-0 bg-gradient-to-t from-white via-white to-transparent')

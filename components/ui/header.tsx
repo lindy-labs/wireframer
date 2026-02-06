@@ -27,7 +27,7 @@ export function Header({ isConnected = false, onConnect, onWalletClick, onNaviga
 
   return (
     <header
-      className={cn('flex items-center justify-between px-2 py-3 border-b', border, !isDesktop && 'pt-8')}
+      className={cn('flex items-center justify-between px-2 py-2 border-b', border, !isDesktop && 'pt-8')}
       data-component="Header"
       data-file="components/ui/header.tsx"
       data-props={`isConnected="${isConnected}"`}
@@ -43,14 +43,13 @@ export function Header({ isConnected = false, onConnect, onWalletClick, onNaviga
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
                 className={cn(
-                  'flex items-center gap-1.5 px-2 py-1 rounded-md text-sm transition-colors',
+                  'px-2 py-1 rounded-md text-sm transition-colors',
                   activeTab === item.id 
                     ? textPrimary 
                     : cn(textSecondary, 'hover:' + textPrimary)
                 )}
               >
-                <item.icon size={14} strokeWidth={1.5} />
-                <span>{item.label}</span>
+                {item.label}
               </button>
             ))}
           </nav>

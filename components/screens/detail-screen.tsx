@@ -188,7 +188,7 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
   const SidebarContent = () => (
     <>
       <Card theme={theme} className="mb-3">
-        <div className="space-y-2">
+        <div className="space-y-1">
           <div className="flex justify-between text-sm">
             <span className={textSecondary}>Est. APY</span>
             <span className={cn('font-medium', textPrimary)}>{spell.yield}</span>
@@ -217,7 +217,7 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
       sidebar={isDesktop ? <SidebarContent /> : undefined}
       theme={theme}
     >
-      <div className={cn('px-2 py-3', !isDesktop && 'pb-16')}>
+      <div className={cn('px-2 py-2', !isDesktop && 'pb-16')}>
         {/* Back + Title + Actions */}
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-2">
@@ -246,7 +246,7 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
         <p className={cn('text-sm mb-3 pl-8', textSecondary)}>{spell.description}</p>
 
         {/* Content */}
-        <div className="space-y-2">
+        <div className="space-y-1">
           {userPosition && <UserPositionSection />}
           <StatsSection />
           <FlowChartSection />

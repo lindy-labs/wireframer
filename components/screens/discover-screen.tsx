@@ -38,7 +38,7 @@ export function DiscoverScreen({ onNavigate, onSelectSpell, onConnect, onWalletC
       isDesktop={isDesktop}
       theme={theme}
     >
-      <div className={cn('px-2 py-3', !isDesktop && 'pb-16')}>
+      <div className={cn('px-2 py-2', !isDesktop && 'pb-16')}>
         <h1 className={cn('text-xl font-semibold tracking-tight mb-2', textPrimary)}>
           Discover
         </h1>

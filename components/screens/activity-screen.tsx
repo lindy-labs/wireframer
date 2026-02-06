@@ -68,7 +68,7 @@ export function ActivityScreen({
       isDesktop={isDesktop}
       theme={theme}
     >
-      <div className={cn('px-2 py-3', !isDesktop && 'pb-16')}>
+      <div className={cn('px-2 py-2', !isDesktop && 'pb-16')}>
         <h1 className={cn('text-xl font-semibold tracking-tight mb-3', textPrimary)}>
           Activity
         </h1>
@@ -100,7 +100,7 @@ export function ActivityScreen({
             </Button>
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-1">
             {filteredHistory.map((item) => (
               <Card
                 key={item.id}

@@ -124,7 +124,7 @@ export function SuccessScreen({ spell, amount, onDone, onCastAnother, theme = 'd
         </div>
       </Card>
       <button className="text-xs text-blue-500 mb-4">View on Explorer →</button>
-      <div className="w-full space-y-2">
+      <div className="w-full space-y-1">
         <Button onClick={onDone} className="w-full" theme={theme}>
           View in Spellbook
         </Button>
@@ -165,7 +165,7 @@ export function FailedScreen({ onRetry, onCancel, errorType = 'reverted', theme 
       subtitle={ERROR_MESSAGES[errorType]}
       theme={theme}
     >
-      <div className="w-full space-y-2">
+      <div className="w-full space-y-1">
         <Button onClick={onRetry} className="w-full" theme={theme}>
           Try Again
         </Button>

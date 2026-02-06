@@ -16,7 +16,7 @@ export function Card({ children, className, onClick, theme = 'dark' }: CardProps
 
   return (
     <div
-      className={cn(bg, border, 'rounded-2xl p-3 transition-all', hover, className)}
+      className={cn(bg, border, 'rounded-2xl p-2 transition-all', hover, className)}
       onClick={onClick}
       data-component="Card"
       data-file="components/ui/card.tsx"

@@ -106,7 +106,7 @@ export function StaticPageScreen({
       isDesktop={isDesktop}
       theme={theme}
     >
-      <div className={cn('px-2 py-3', !isDesktop && 'pb-16')}>
+      <div className={cn('px-2 py-2', !isDesktop && 'pb-16')}>
         <div className="flex items-center gap-2 mb-3">
           <IconButton variant="ghost" size="sm" theme={theme} onClick={() => onNavigate('home')}>
             <ChevronLeft size={16} strokeWidth={1.5} />

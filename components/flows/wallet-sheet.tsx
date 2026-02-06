@@ -1,6 +1,6 @@
 'use client'
 
-import { X, Copy, ExternalLink, LogOut, ChevronRight } from 'lucide-react'
+import { X, Copy, ExternalLink, LogOut, ChevronRight, Image } from 'lucide-react'
 import { Button, Card, Stat } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
@@ -146,8 +146,8 @@ export function WalletSheet({ onClose, onDisconnect, variant = 'sheet', theme = 
                 <Card key={asset.symbol} theme={theme} className="!p-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className={cn('w-8 h-8 rounded-full flex items-center justify-center text-sm', cardBg)}>
-                        {asset.icon}
+                      <div className={cn('w-5 h-5 rounded-full flex items-center justify-center', cardBg)}>
+                        <Image size={12} strokeWidth={1.5} className={textSecondary} />
                       </div>
                       <div>
                         <p className={cn('text-sm font-medium', textPrimary)}>{asset.symbol}</p>

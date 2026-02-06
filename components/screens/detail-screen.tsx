@@ -243,7 +243,7 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
             </IconButton>
           </div>
         </div>
-        <p className={cn('text-sm mb-2 pl-8', textSecondary)}>{spell.description}</p>
+        <p className={cn('text-sm mb-2', textSecondary)}>{spell.description}</p>
 
         {/* Content */}
         <div className="space-y-1">

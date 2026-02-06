@@ -24,7 +24,7 @@ export function DiscoverScreen({ onNavigate, onSelectSpell, onConnect, onWalletC
   const filtered = filter === 'All' ? SPELLS : SPELLS.filter((s) => s.category === filter)
 
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
   const border = theme === 'dark' ? 'border-dark-700' : 'border-light-700'
 
   return (

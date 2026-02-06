@@ -33,7 +33,7 @@ export function SpellSummaryScreen({
   theme = 'dark',
 }: SpellSummaryScreenProps) {
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
   const border = theme === 'dark' ? 'border-dark-700' : 'border-light-700'
 
   const getPnlColor = (pnl: string) => {
@@ -140,7 +140,9 @@ export function SpellSummaryScreen({
       {/* Fixed CTA */}
       <div className={cn(
         'px-2 pt-3 pb-4',
-        !isDesktop && 'sticky bottom-0 bg-gradient-to-t from-white via-white to-transparent'
+        !isDesktop && (theme === 'dark'
+          ? 'sticky bottom-0 bg-gradient-to-t from-dark-900 via-dark-900 to-transparent'
+          : 'sticky bottom-0 bg-gradient-to-t from-white via-white to-transparent')
       )}>
         <Button onClick={onRecast} className="w-full" theme={theme}>
           Recast This Spell

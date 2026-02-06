@@ -8,10 +8,10 @@ interface FooterProps {
 }
 
 export function Footer({ theme = 'dark', onNavigate }: FooterProps) {
-  const bg = theme === 'dark' ? 'bg-dark-950' : 'bg-light-950'
-  const textPrimary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
-  const textSecondary = theme === 'dark' ? 'text-dark-400' : 'text-light-400'
-  const border = theme === 'dark' ? 'border-dark-800' : 'border-light-800'
+  const bg = theme === 'dark' ? 'bg-dark-950' : 'bg-light-800'
+  const textPrimary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
+  const textSecondary = theme === 'dark' ? 'text-dark-400' : 'text-light-500'
+  const border = theme === 'dark' ? 'border-dark-800' : 'border-light-700'
 
   const footerLinks = [
     { id: 'terms', label: 'Terms' },

@@ -22,7 +22,7 @@ interface LandingScreenProps {
 export function LandingScreen({ onConnect, onExplore, theme = 'dark', isDesktop = false }: LandingScreenProps) {
   const bg = theme === 'dark' ? 'bg-dark-950' : 'bg-light-950'
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
   const cardBg = theme === 'dark' ? 'bg-dark-800' : 'bg-light-800'
 
   if (isDesktop) {

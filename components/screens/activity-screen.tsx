@@ -28,7 +28,7 @@ export function ActivityScreen({
   const [filter, setFilter] = useState<'all' | 'completed' | 'cancelled' | 'failed'>('all')
 
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
   const border = theme === 'dark' ? 'border-dark-700' : 'border-light-700'
 
   const filters = [

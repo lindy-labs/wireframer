@@ -44,8 +44,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     // Map old theme prop to new CSS variable approach if needed
     const themeVariants = theme ? {
-      default: theme === 'dark' ? 'bg-white text-black hover:bg-white/90' : 'bg-light-50 text-white hover:bg-light-50/90',
-      secondary: theme === 'dark' ? 'bg-dark-800 text-dark-100 hover:bg-dark-700' : 'bg-light-800 text-light-300 hover:bg-light-700',
+      default: theme === 'dark' ? 'bg-white text-black hover:bg-white/90' : 'bg-black text-white hover:bg-black/90',
+      secondary: theme === 'dark' ? 'bg-dark-800 text-dark-100 hover:bg-dark-700' : 'bg-white text-light-300 border border-light-700 hover:bg-light-800',
       ghost: theme === 'dark' ? 'text-dark-200 hover:text-white hover:bg-dark-800' : 'text-light-400 hover:text-light-100 hover:bg-light-800',
     } : null
 

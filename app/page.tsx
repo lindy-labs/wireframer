@@ -1,11 +1,11 @@
 'use client'
 
 import { useState, useCallback, useRef, useEffect } from 'react'
-import { Smartphone, Monitor, Signal, Wifi, BatteryFull, Settings, X, Sun, Moon, FileText } from 'lucide-react'
+import { Smartphone, Monitor, Signal, Wifi, BatteryFull, Settings, X, Sun, Moon, FileText, GitBranch, ChevronDown, ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import html2canvas from 'html2canvas'
 
 import { TabBar } from '@/components/ui'
-import { LandingScreen, HomeScreen, DiscoverScreen, DetailScreen, ActivityScreen, SpellManagementScreen, SpellSummaryScreen, StaticPageScreen, ComponentShowcase } from '@/components/screens'
+import { LandingScreen, HomeScreen, DiscoverScreen, DetailScreen, ActivityScreen, SpellManagementScreen, SpellSummaryScreen, StaticPageScreen, ComponentShowcase, FlowDiagramScreen } from '@/components/screens'
 import {
   ConnectSheet,
   ConfigSheet,
@@ -18,7 +18,7 @@ import {
   CancelConfirmationSheet,
   WalletSheet,
 } from '@/components/flows'
-import { SPELLS, SPELL_HISTORY, ACTIVE_SPELLS, CORE_SCREENS, CONNECTING_FLOW, CASTING_FLOW, FLOW_STATES, COMPONENTS, VIEWPORT_SIZES, type Spell, type ActiveSpell, type SpellHistoryItem, type ViewportMode } from '@/lib/data'
+import { SPELLS, SPELL_HISTORY, ACTIVE_SPELLS, CORE_SCREENS, CONNECTING_FLOW, CASTING_FLOW, FLOW_STATES, COMPONENTS, VIEWPORT_SIZES, USER_JOURNEYS, type Spell, type ActiveSpell, type SpellHistoryItem, type ViewportMode, type UserJourney } from '@/lib/data'
 import notesData from '@/lib/notes.json'
 import { cn } from '@/lib/utils'
 
@@ -54,6 +54,12 @@ export default function PrototypePage() {
   const [showSettings, setShowSettings] = useState(false)
   const [showNotes, setShowNotes] = useState(false)
   const [showWallet, setShowWallet] = useState(false)
+  const [showFlowDiagram, setShowFlowDiagram] = useState(false)
+  const [showScreenPicker, setShowScreenPicker] = useState(false)
+  const [screenPickerTab, setScreenPickerTab] = useState<'screens' | 'components'>('screens')
+  const [showJourneyPicker, setShowJourneyPicker] = useState(false)
+  const [activeJourney, setActiveJourney] = useState<UserJourney | null>(null)
+  const [journeyStepIndex, setJourneyStepIndex] = useState(0)
   const [favoriteSpellIds, setFavoriteSpellIds] = useState<number[]>([1, 4]) // Pre-populate with some favorites for demo
   const phoneRef = useRef<HTMLDivElement>(null)
 
@@ -208,167 +214,9 @@ export default function PrototypePage() {
     <div
       className={cn(
         'min-h-screen flex transition-colors duration-300',
-        viewerMode === 'dark' ? 'bg-[#1a1a1a]' : 'bg-[#e5e5e5]'
+        viewerMode === 'dark' ? 'bg-[#1a1a1a]' : 'bg-[#f5f5f0]'
       )}
     >
-      {/* Floating Sidebar */}
-      <div className="fixed left-2 top-2 bottom-2 w-[240px] z-10">
-        <div className={cn(
-          'h-full rounded-card p-3 flex flex-col shadow-xl',
-          viewerMode === 'dark' ? 'bg-dark-900/95 backdrop-blur-sm' : 'bg-white/95 backdrop-blur-sm'
-        )}>
-          <div className="mb-3">
-            <h1 className={cn('text-base font-semibold', viewerMode === 'dark' ? 'text-white' : 'text-black')}>Spells</h1>
-            <p className={cn('text-xs', viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500')}>Prototype</p>
-          </div>
-
-          {/* Design / Library segmented controller */}
-          <div className="mb-3">
-            <div className={cn(
-              'inline-flex rounded-pill p-0.5',
-              viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
-            )}>
-              <button
-                className={cn(
-                  'px-3 py-1 rounded-pill text-xs font-medium transition-colors',
-                  sidebarTab === 'design'
-                    ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
-                    : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
-                )}
-                onClick={() => {
-                  setSidebarTab('design')
-                  setSelectedComponent(null)
-                }}
-              >
-                Design
-              </button>
-              <button
-                className={cn(
-                  'px-3 py-1 rounded-pill text-xs font-medium transition-colors',
-                  sidebarTab === 'library'
-                    ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
-                    : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
-                )}
-                onClick={() => {
-                  setSidebarTab('library')
-                  setFlowState(null)
-                }}
-              >
-                Library
-              </button>
-            </div>
-          </div>
-
-          {/* Design tab content */}
-          {sidebarTab === 'design' && (
-            <div className="flex-1 overflow-auto">
-              {/* Core Screens */}
-              <div className="mb-3">
-                <p className={cn('text-[10px] uppercase tracking-wide font-medium mb-1 px-2', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
-                  Core Screens
-                </p>
-                <div className="space-y-0.5">
-                  {CORE_SCREENS.map((s) => (
-                    <button
-                      key={s.id}
-                      className={cn(
-                        'block px-2 py-1 text-sm transition-colors border-l-2',
-                        screen === s.id && !flowState && !selectedComponent
-                          ? viewerMode === 'dark' ? 'border-white text-white' : 'border-black text-black'
-                          : viewerMode === 'dark' ? 'border-transparent text-dark-300 hover:text-white' : 'border-transparent text-light-500 hover:text-black'
-                      )}
-                      onClick={() => handleScreenChange(s.id)}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Connecting Flow */}
-              <div className="mb-3">
-                <p className={cn('text-[10px] uppercase tracking-wide font-medium mb-1 px-2', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
-                  Connecting
-                </p>
-                <div className="space-y-0.5">
-                  {CONNECTING_FLOW.map((s) => (
-                    <button
-                      key={s.id}
-                      className={cn(
-                        'block px-2 py-1 text-sm transition-colors border-l-2',
-                        flowState === s.id
-                          ? viewerMode === 'dark' ? 'border-white text-white' : 'border-black text-black'
-                          : viewerMode === 'dark' ? 'border-transparent text-dark-300 hover:text-white' : 'border-transparent text-light-500 hover:text-black'
-                      )}
-                      onClick={() => handleFlowChange(s.id)}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Casting Flow */}
-              <div className="mb-3">
-                <p className={cn('text-[10px] uppercase tracking-wide font-medium mb-1 px-2', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
-                  Casting
-                </p>
-                <div className="space-y-0.5">
-                  {CASTING_FLOW.map((s) => (
-                    <button
-                      key={s.id}
-                      className={cn(
-                        'block px-2 py-1 text-sm transition-colors border-l-2',
-                        flowState === s.id
-                          ? viewerMode === 'dark' ? 'border-white text-white' : 'border-black text-black'
-                          : viewerMode === 'dark' ? 'border-transparent text-dark-300 hover:text-white' : 'border-transparent text-light-500 hover:text-black'
-                      )}
-                      onClick={() => handleFlowChange(s.id)}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Library tab content */}
-          {sidebarTab === 'library' && (
-            <div className="flex-1 overflow-auto space-y-0.5">
-              {COMPONENTS.map((c) => (
-                <button
-                  key={c.id}
-                  className={cn(
-                    'block px-2 py-1 text-sm transition-colors border-l-2',
-                    selectedComponent === c.id
-                      ? viewerMode === 'dark' ? 'border-white text-white' : 'border-black text-black'
-                      : viewerMode === 'dark' ? 'border-transparent text-dark-300 hover:text-white' : 'border-transparent text-light-500 hover:text-black'
-                  )}
-                  onClick={() => handleComponentSelect(c.id)}
-                  title={c.description}
-                >
-                  {c.label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Footer */}
-          <div className={cn('pt-2 border-t', viewerMode === 'dark' ? 'border-dark-700' : 'border-light-700')}>
-            <button
-              onClick={() => setShowSettings(true)}
-              className={cn(
-                'flex items-center gap-2 px-2 py-1.5 w-full transition-colors rounded-card text-sm',
-                viewerMode === 'dark' ? 'text-dark-300 hover:text-white hover:bg-dark-800' : 'text-light-500 hover:text-black hover:bg-light-800'
-              )}
-            >
-              <Settings size={16} />
-              <span>Settings</span>
-            </button>
-          </div>
-        </div>
-      </div>
 
       {/* Settings Modal */}
       {showSettings && (
@@ -425,13 +273,147 @@ export default function PrototypePage() {
         </div>
       )}
 
-      {/* Prototype area */}
-      <div className="flex-1 flex flex-col ml-[232px]">
-        {/* Top bar */}
-        <div className="flex items-center justify-between px-3 py-2">
-          <div className="flex-1" />
+      {/* Journey Picker Modal */}
+      {showJourneyPicker && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setShowJourneyPicker(false)} />
+          <div className={cn(
+            'relative rounded-card p-4 w-[400px] max-h-[80vh] overflow-auto shadow-xl',
+            viewerMode === 'dark' ? 'bg-dark-900' : 'bg-white'
+          )}>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className={cn('font-semibold', viewerMode === 'dark' ? 'text-white' : 'text-black')}>User Journeys</h2>
+              <button
+                onClick={() => setShowJourneyPicker(false)}
+                className={cn('p-0.5 transition-colors', viewerMode === 'dark' ? 'text-dark-300 hover:text-white' : 'text-light-500 hover:text-black')}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="space-y-2">
+              {USER_JOURNEYS.map((journey) => (
+                <button
+                  key={journey.id}
+                  className={cn(
+                    'w-full px-3 py-3 rounded-card text-left transition-colors',
+                    activeJourney?.id === journey.id
+                      ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
+                      : viewerMode === 'dark' ? 'bg-dark-800 text-dark-200 hover:bg-dark-700' : 'bg-light-800 text-light-600 hover:bg-light-700'
+                  )}
+                  onClick={() => {
+                    setActiveJourney(journey)
+                    setJourneyStepIndex(0)
+                    const firstStep = journey.steps[0]
+                    setScreen(firstStep.screen)
+                    setFlowState(firstStep.flow)
+                    setSelectedComponent(null)
+                    setShowJourneyPicker(false)
+                  }}
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium">{journey.label}</p>
+                      <p className={cn('text-xs mt-0.5', activeJourney?.id === journey.id ? 'opacity-70' : viewerMode === 'dark' ? 'text-dark-400' : 'text-light-500')}>
+                        {journey.description}
+                      </p>
+                    </div>
+                    <span className={cn('text-xs', activeJourney?.id === journey.id ? 'opacity-70' : viewerMode === 'dark' ? 'text-dark-400' : 'text-light-500')}>
+                      {journey.steps.length} steps
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            {activeJourney && (
+              <button
+                onClick={() => {
+                  setActiveJourney(null)
+                  setShowJourneyPicker(false)
+                }}
+                className={cn('w-full mt-3 px-3 py-2 rounded-card text-sm transition-colors', viewerMode === 'dark' ? 'text-dark-400 hover:text-white' : 'text-light-500 hover:text-black')}
+              >
+                Exit Journey Mode
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
-          {/* Viewport switcher */}
+      {/* Prototype area - full width */}
+      <div className="flex-1 flex flex-col">
+        {/* Top bar - centered device switcher */}
+        <div className="flex items-center justify-between px-4 py-3">
+          {/* Left side - Journey picker */}
+          <div className="flex items-center gap-2 flex-1">
+            {/* Journey Picker */}
+            <button
+              onClick={() => setShowJourneyPicker(true)}
+              className={cn(
+                'flex items-center gap-2 px-3 py-1.5 rounded-pill text-sm font-medium transition-colors',
+                activeJourney
+                  ? 'bg-green-600 text-white hover:bg-green-500'
+                  : viewerMode === 'dark' ? 'bg-dark-800 text-dark-300 hover:bg-dark-700 hover:text-white' : 'bg-light-800 text-light-500 hover:bg-light-700'
+              )}
+            >
+              <Play size={12} />
+              <span>{activeJourney ? activeJourney.label : 'Journeys'}</span>
+              <ChevronDown size={14} />
+            </button>
+
+            {/* Journey Step Navigation */}
+            {activeJourney && (
+              <div className={cn(
+                'flex items-center gap-1 px-2 py-1 rounded-pill',
+                viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
+              )}>
+                <button
+                  onClick={() => {
+                    if (journeyStepIndex > 0) {
+                      const newIndex = journeyStepIndex - 1
+                      setJourneyStepIndex(newIndex)
+                      const step = activeJourney.steps[newIndex]
+                      setScreen(step.screen)
+                      setFlowState(step.flow)
+                    }
+                  }}
+                  disabled={journeyStepIndex === 0}
+                  className={cn(
+                    'p-1 rounded transition-colors',
+                    journeyStepIndex === 0
+                      ? 'opacity-30 cursor-not-allowed'
+                      : viewerMode === 'dark' ? 'hover:bg-dark-700 text-dark-300' : 'hover:bg-light-700 text-light-500'
+                  )}
+                >
+                  <ChevronLeft size={14} />
+                </button>
+                <span className={cn('text-xs px-2 min-w-[60px] text-center', viewerMode === 'dark' ? 'text-white' : 'text-black')}>
+                  {journeyStepIndex + 1} / {activeJourney.steps.length}
+                </span>
+                <button
+                  onClick={() => {
+                    if (journeyStepIndex < activeJourney.steps.length - 1) {
+                      const newIndex = journeyStepIndex + 1
+                      setJourneyStepIndex(newIndex)
+                      const step = activeJourney.steps[newIndex]
+                      setScreen(step.screen)
+                      setFlowState(step.flow)
+                    }
+                  }}
+                  disabled={journeyStepIndex === activeJourney.steps.length - 1}
+                  className={cn(
+                    'p-1 rounded transition-colors',
+                    journeyStepIndex === activeJourney.steps.length - 1
+                      ? 'opacity-30 cursor-not-allowed'
+                      : viewerMode === 'dark' ? 'hover:bg-dark-700 text-dark-300' : 'hover:bg-light-700 text-light-500'
+                  )}
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Center - Viewport switcher */}
           <div
             className={cn(
               'inline-flex p-0.5 rounded-pill',
@@ -439,10 +421,10 @@ export default function PrototypePage() {
             )}
           >
             <button
-              onClick={() => setViewportMode('mobile')}
+              onClick={() => { setViewportMode('mobile'); setShowFlowDiagram(false) }}
               className={cn(
                 'p-1.5 rounded-pill transition-colors',
-                viewportMode === 'mobile'
+                viewportMode === 'mobile' && !showFlowDiagram
                   ? viewerMode === 'dark'
                     ? 'bg-white text-black'
                     : 'bg-black text-white'
@@ -455,10 +437,10 @@ export default function PrototypePage() {
               <Smartphone size={16} />
             </button>
             <button
-              onClick={() => setViewportMode('desktop')}
+              onClick={() => { setViewportMode('desktop'); setShowFlowDiagram(false) }}
               className={cn(
                 'p-1.5 rounded-pill transition-colors',
-                viewportMode === 'desktop'
+                viewportMode === 'desktop' && !showFlowDiagram
                   ? viewerMode === 'dark'
                     ? 'bg-white text-black'
                     : 'bg-black text-white'
@@ -470,20 +452,11 @@ export default function PrototypePage() {
             >
               <Monitor size={16} />
             </button>
-          </div>
-
-          {/* Notes toggle */}
-          <div
-            className={cn(
-              'inline-flex p-0.5 rounded-pill ml-2',
-              viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
-            )}
-          >
             <button
-              onClick={() => setShowNotes(!showNotes)}
+              onClick={() => setShowFlowDiagram(true)}
               className={cn(
                 'p-1.5 rounded-pill transition-colors',
-                showNotes
+                showFlowDiagram
                   ? viewerMode === 'dark'
                     ? 'bg-white text-black'
                     : 'bg-black text-white'
@@ -491,10 +464,49 @@ export default function PrototypePage() {
                   ? 'text-dark-300 hover:text-white'
                   : 'text-light-500 hover:text-black'
               )}
-              title="Toggle notes"
+              title="Flow diagram"
             >
-              <FileText size={16} />
+              <GitBranch size={16} />
             </button>
+          </div>
+
+          {/* Right side - Notes and Settings */}
+          <div className="flex items-center gap-2 flex-1 justify-end">
+            <div
+              className={cn(
+                'inline-flex p-0.5 rounded-pill',
+                viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
+              )}
+            >
+              <button
+                onClick={() => setShowNotes(!showNotes)}
+                className={cn(
+                  'p-1.5 rounded-pill transition-colors',
+                  showNotes
+                    ? viewerMode === 'dark'
+                      ? 'bg-white text-black'
+                      : 'bg-black text-white'
+                    : viewerMode === 'dark'
+                    ? 'text-dark-300 hover:text-white'
+                    : 'text-light-500 hover:text-black'
+                )}
+                title="Toggle notes"
+              >
+                <FileText size={16} />
+              </button>
+              <button
+                onClick={() => setShowSettings(true)}
+                className={cn(
+                  'p-1.5 rounded-pill transition-colors',
+                  viewerMode === 'dark'
+                    ? 'text-dark-300 hover:text-white'
+                    : 'text-light-500 hover:text-black'
+                )}
+                title="Settings"
+              >
+                <Settings size={16} />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -509,11 +521,339 @@ export default function PrototypePage() {
           >
             {/* Component Showcase - no device frame */}
             {selectedComponent ? (
-              <div className="overflow-auto max-w-[600px] w-full max-h-full p-2">
-                <ComponentShowcase componentId={selectedComponent} theme={viewerMode} />
+              <div className="flex flex-col items-center">
+                {/* Screen Picker - above component */}
+                <div className="relative mb-3">
+                  <button
+                    onClick={() => setShowScreenPicker(!showScreenPicker)}
+                    className={cn(
+                      'flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors',
+                      viewerMode === 'dark' ? 'bg-dark-800 text-white hover:bg-dark-700' : 'bg-light-800 text-black hover:bg-light-700'
+                    )}
+                  >
+                    <span>{selectedComponent}</span>
+                    <ChevronDown size={14} className={cn('transition-transform', showScreenPicker && 'rotate-180')} />
+                  </button>
+                  
+                  {/* Contextual Dropdown */}
+                  {showScreenPicker && (
+                    <>
+                      <div className="fixed inset-0 z-40" onClick={() => setShowScreenPicker(false)} />
+                      <div className={cn(
+                        'absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50 rounded-2xl shadow-xl w-[280px] max-h-[400px] overflow-hidden',
+                        viewerMode === 'dark' ? 'bg-dark-900 border border-dark-700' : 'bg-white border border-light-700'
+                      )}>
+                        {/* Segmented Controller */}
+                        <div className={cn('p-2 border-b', viewerMode === 'dark' ? 'border-dark-700' : 'border-light-700')}>
+                          <div className={cn(
+                            'inline-flex w-full rounded-full p-0.5',
+                            viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
+                          )}>
+                            <button
+                              className={cn(
+                                'flex-1 px-3 py-1 rounded-full text-xs font-medium transition-colors',
+                                screenPickerTab === 'screens'
+                                  ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
+                                  : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
+                              )}
+                              onClick={() => setScreenPickerTab('screens')}
+                            >
+                              Screens
+                            </button>
+                            <button
+                              className={cn(
+                                'flex-1 px-3 py-1 rounded-full text-xs font-medium transition-colors',
+                                screenPickerTab === 'components'
+                                  ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
+                                  : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
+                              )}
+                              onClick={() => setScreenPickerTab('components')}
+                            >
+                              Components
+                            </button>
+                          </div>
+                        </div>
+                        
+                        {/* List Content */}
+                        <div className="overflow-auto max-h-[340px] p-1">
+                          {screenPickerTab === 'screens' ? (
+                            <>
+                              {/* Core Screens */}
+                              <div className="mb-2">
+                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                  Core Screens
+                                </p>
+                                {CORE_SCREENS.map((s) => (
+                                  <button
+                                    key={s.id}
+                                    className={cn(
+                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      screen === s.id && !flowState && !selectedComponent
+                                        ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
+                                        : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
+                                    )}
+                                    onClick={() => {
+                                      handleScreenChange(s.id)
+                                      setShowScreenPicker(false)
+                                    }}
+                                  >
+                                    {s.label}
+                                  </button>
+                                ))}
+                              </div>
+                              
+                              {/* Connecting Flow */}
+                              <div className="mb-2">
+                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                  Connecting
+                                </p>
+                                {CONNECTING_FLOW.map((s) => (
+                                  <button
+                                    key={s.id}
+                                    className={cn(
+                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      flowState === s.id
+                                        ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
+                                        : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
+                                    )}
+                                    onClick={() => {
+                                      handleFlowChange(s.id)
+                                      setShowScreenPicker(false)
+                                    }}
+                                  >
+                                    {s.label}
+                                  </button>
+                                ))}
+                              </div>
+                              
+                              {/* Casting Flow */}
+                              <div>
+                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                  Casting
+                                </p>
+                                {CASTING_FLOW.map((s) => (
+                                  <button
+                                    key={s.id}
+                                    className={cn(
+                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      flowState === s.id
+                                        ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
+                                        : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
+                                    )}
+                                    onClick={() => {
+                                      handleFlowChange(s.id)
+                                      setShowScreenPicker(false)
+                                    }}
+                                  >
+                                    {s.label}
+                                  </button>
+                                ))}
+                              </div>
+                            </>
+                          ) : (
+                            /* Components */
+                            <div>
+                              {COMPONENTS.map((c) => (
+                                <button
+                                  key={c.id}
+                                  className={cn(
+                                    'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                    selectedComponent === c.id
+                                      ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
+                                      : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
+                                  )}
+                                  onClick={() => {
+                                    handleComponentSelect(c.id)
+                                    setShowScreenPicker(false)
+                                  }}
+                                >
+                                  {c.label}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+                <div className="overflow-auto max-w-[600px] w-full max-h-full p-2">
+                  <ComponentShowcase componentId={selectedComponent} theme={viewerMode} />
+                </div>
+              </div>
+            ) : showFlowDiagram ? (
+              <div className="flex-1 w-full h-full">
+                <FlowDiagramScreen
+                  onNavigate={(targetScreen, targetFlow) => {
+                    setScreen(targetScreen)
+                    setFlowState(targetFlow || null)
+                    setShowFlowDiagram(false)
+                  }}
+                  currentScreen={screen}
+                  currentFlow={flowState}
+                  theme={viewerMode}
+                  activeJourney={activeJourney}
+                  journeyStepIndex={journeyStepIndex}
+                />
               </div>
             ) : (
-              <div className="flex flex-col items-center">
+              <div className="flex flex-col items-center relative">
+                {/* Screen Picker - above device */}
+                <div className="relative mb-3">
+                  <button
+                    onClick={() => setShowScreenPicker(!showScreenPicker)}
+                    className={cn(
+                      'flex items-center gap-2 px-3 py-1.5 rounded-pill text-sm font-medium transition-colors',
+                      viewerMode === 'dark' ? 'bg-dark-800 text-white hover:bg-dark-700' : 'bg-light-800 text-black hover:bg-light-700'
+                    )}
+                  >
+                    <span>{flowState || selectedComponent || screen}</span>
+                    <ChevronDown size={14} className={cn('transition-transform', showScreenPicker && 'rotate-180')} />
+                  </button>
+                  
+                  {/* Contextual Dropdown */}
+                  {showScreenPicker && (
+                    <>
+                      <div className="fixed inset-0 z-40" onClick={() => setShowScreenPicker(false)} />
+                      <div className={cn(
+                        'absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50 rounded-card shadow-xl w-[280px] max-h-[400px] overflow-hidden',
+                        viewerMode === 'dark' ? 'bg-dark-900 border border-dark-700' : 'bg-white border border-light-700'
+                      )}>
+                        {/* Segmented Controller */}
+                        <div className={cn('p-2 border-b', viewerMode === 'dark' ? 'border-dark-700' : 'border-light-700')}>
+                          <div className={cn(
+                            'inline-flex w-full rounded-pill p-0.5',
+                            viewerMode === 'dark' ? 'bg-dark-800' : 'bg-light-800'
+                          )}>
+                            <button
+                              className={cn(
+                                'flex-1 px-3 py-1 rounded-pill text-xs font-medium transition-colors',
+                                screenPickerTab === 'screens'
+                                  ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
+                                  : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
+                              )}
+                              onClick={() => setScreenPickerTab('screens')}
+                            >
+                              Screens
+                            </button>
+                            <button
+                              className={cn(
+                                'flex-1 px-3 py-1 rounded-pill text-xs font-medium transition-colors',
+                                screenPickerTab === 'components'
+                                  ? viewerMode === 'dark' ? 'bg-white text-black' : 'bg-black text-white'
+                                  : viewerMode === 'dark' ? 'text-dark-300' : 'text-light-500'
+                              )}
+                              onClick={() => setScreenPickerTab('components')}
+                            >
+                              Components
+                            </button>
+                          </div>
+                        </div>
+                        
+                        {/* List Content */}
+                        <div className="overflow-auto max-h-[340px] p-1">
+                          {screenPickerTab === 'screens' ? (
+                            <>
+                              {/* Core Screens */}
+                              <div className="mb-2">
+                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                  Core Screens
+                                </p>
+                                {CORE_SCREENS.map((s) => (
+                                  <button
+                                    key={s.id}
+                                    className={cn(
+                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      screen === s.id && !flowState && !selectedComponent
+                                        ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
+                                        : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
+                                    )}
+                                    onClick={() => {
+                                      handleScreenChange(s.id)
+                                      setShowScreenPicker(false)
+                                    }}
+                                  >
+                                    {s.label}
+                                  </button>
+                                ))}
+                              </div>
+                              
+                              {/* Connecting Flow */}
+                              <div className="mb-2">
+                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                  Connecting
+                                </p>
+                                {CONNECTING_FLOW.map((s) => (
+                                  <button
+                                    key={s.id}
+                                    className={cn(
+                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      flowState === s.id
+                                        ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
+                                        : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
+                                    )}
+                                    onClick={() => {
+                                      handleFlowChange(s.id)
+                                      setShowScreenPicker(false)
+                                    }}
+                                  >
+                                    {s.label}
+                                  </button>
+                                ))}
+                              </div>
+                              
+                              {/* Casting Flow */}
+                              <div>
+                                <p className={cn('text-[10px] uppercase tracking-wide font-medium px-2 py-1', viewerMode === 'dark' ? 'text-dark-400' : 'text-light-400')}>
+                                  Casting
+                                </p>
+                                {CASTING_FLOW.map((s) => (
+                                  <button
+                                    key={s.id}
+                                    className={cn(
+                                      'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                      flowState === s.id
+                                        ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
+                                        : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
+                                    )}
+                                    onClick={() => {
+                                      handleFlowChange(s.id)
+                                      setShowScreenPicker(false)
+                                    }}
+                                  >
+                                    {s.label}
+                                  </button>
+                                ))}
+                              </div>
+                            </>
+                          ) : (
+                            /* Components */
+                            <div>
+                              {COMPONENTS.map((c) => (
+                                <button
+                                  key={c.id}
+                                  className={cn(
+                                    'w-full px-3 py-1.5 text-sm text-left transition-colors rounded',
+                                    selectedComponent === c.id
+                                      ? viewerMode === 'dark' ? 'bg-dark-700 text-white' : 'bg-light-700 text-black'
+                                      : viewerMode === 'dark' ? 'text-dark-200 hover:bg-dark-800' : 'text-light-600 hover:bg-light-800'
+                                  )}
+                                  onClick={() => {
+                                    handleComponentSelect(c.id)
+                                    setShowScreenPicker(false)
+                                  }}
+                                >
+                                  {c.label}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+                
               <div
                 ref={phoneRef}
                 className={cn('overflow-hidden relative shadow-2xl ring-1 transition-all duration-300', phoneBg, phoneRing)}

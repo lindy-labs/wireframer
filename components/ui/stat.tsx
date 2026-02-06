@@ -10,7 +10,7 @@ interface StatProps {
 }
 
 export function Stat({ label, value, className, theme = 'dark' }: StatProps) {
-  const labelColor = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const labelColor = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
   const valueColor = theme === 'dark' ? 'text-white' : 'text-black'
 
   return (

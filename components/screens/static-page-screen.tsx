@@ -93,7 +93,7 @@ export function StaticPageScreen({
   theme = 'dark',
 }: StaticPageScreenProps) {
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
 
   const page = PAGE_CONTENT[pageId] || { title: 'Page Not Found', content: ['This page does not exist.'] }
 

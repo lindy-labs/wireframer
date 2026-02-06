@@ -16,8 +16,8 @@ interface HeaderProps {
 
 export function Header({ isConnected = false, onConnect, onWalletClick, onNavigate, activeTab = 'home', isDesktop = false, theme = 'dark' }: HeaderProps) {
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
-  const border = theme === 'dark' ? 'border-dark-800' : 'border-light-800'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
+  const border = theme === 'dark' ? 'border-dark-800' : 'border-light-700'
 
   const navItems = [
     { id: 'home', icon: Book, label: 'Spellbook' },
@@ -60,13 +60,16 @@ export function Header({ isConnected = false, onConnect, onWalletClick, onNaviga
       {isConnected ? (
         <button
           onClick={onWalletClick}
-          className={cn('flex items-center gap-2 text-sm', textSecondary)}
+          className={cn(
+            'flex items-center gap-2 text-sm px-2 py-1 rounded-full',
+            theme === 'dark' ? 'bg-dark-800 text-white' : 'bg-black text-white'
+          )}
         >
-          <span className="w-2 h-2 rounded-full bg-green-500" />
-          <span>0x4f2...8a3</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+          <span>0x4f2</span>
         </button>
       ) : (
-        <Button onClick={onConnect} size="sm" theme={theme}>
+        <Button onClick={onConnect} size="sm" variant="default" theme={theme}>
           Connect
         </Button>
       )}

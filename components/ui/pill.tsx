@@ -16,7 +16,7 @@ export function Pill({ children, active = false, className, theme = 'dark' }: Pi
       : 'bg-black text-white'
     : theme === 'dark'
     ? 'bg-dark-700 text-dark-300'
-    : 'bg-light-700 text-light-500'
+    : 'bg-light-700 text-light-400'
 
   return (
     <span

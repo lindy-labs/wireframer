@@ -31,8 +31,8 @@ export function Layout({
   isDesktop = false,
   theme = 'dark',
 }: LayoutProps) {
-  const bg = theme === 'dark' ? 'bg-dark-950' : 'bg-light-950'
-  const border = theme === 'dark' ? 'border-dark-800' : 'border-light-800'
+  const bg = theme === 'dark' ? 'bg-dark-950' : 'bg-light-800'
+  const border = theme === 'dark' ? 'border-dark-800' : 'border-light-700'
 
   return (
     <div className={cn('min-h-full flex flex-col', bg)}>

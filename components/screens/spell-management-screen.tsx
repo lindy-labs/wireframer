@@ -35,7 +35,7 @@ export function SpellManagementScreen({
   theme = 'dark',
 }: SpellManagementScreenProps) {
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
   const border = theme === 'dark' ? 'border-dark-700' : 'border-light-700'
   const textGreen = 'text-green-500'
 
@@ -150,7 +150,9 @@ export function SpellManagementScreen({
       {/* Fixed action buttons */}
       <div className={cn(
         'px-2 pt-3 pb-4 space-y-2',
-        !isDesktop && 'sticky bottom-0 bg-gradient-to-t from-white via-white to-transparent'
+        !isDesktop && (theme === 'dark' 
+          ? 'sticky bottom-0 bg-gradient-to-t from-dark-900 via-dark-900 to-transparent'
+          : 'sticky bottom-0 bg-gradient-to-t from-white via-white to-transparent')
       )}>
         {isPaused ? (
           <Button onClick={onResume} className="w-full" theme={theme}>

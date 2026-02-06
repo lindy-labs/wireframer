@@ -185,6 +185,93 @@ export const VIEWPORT_SIZES = {
   desktop: { width: 1280, height: 800, label: "Desktop" },
 }
 
+export const USER_JOURNEYS = [
+  {
+    id: "cast-spell",
+    label: "Cast a Spell",
+    description: "New user discovers and casts their first spell",
+    steps: [
+      { screen: "landing", flow: null, label: "Landing" },
+      { screen: "landing", flow: "connect", label: "Connect Wallet" },
+      { screen: "discover", flow: null, label: "Discover" },
+      { screen: "detail", flow: null, label: "Spell Detail" },
+      { screen: "detail", flow: "config", label: "Configure" },
+      { screen: "detail", flow: "preview", label: "Preview" },
+      { screen: "detail", flow: "approval", label: "Approval" },
+      { screen: "detail", flow: "pending", label: "Pending" },
+      { screen: "detail", flow: "success", label: "Success" },
+      { screen: "home", flow: null, label: "Home (Active)" },
+    ],
+  },
+  {
+    id: "check-spell",
+    label: "Check on Spell",
+    description: "Monitor and manage an active spell",
+    steps: [
+      { screen: "home", flow: null, label: "Home" },
+      { screen: "spell-management", flow: null, label: "Spell Management" },
+    ],
+  },
+  {
+    id: "close-spell",
+    label: "Close a Spell",
+    description: "Cancel or close an active spell",
+    steps: [
+      { screen: "home", flow: null, label: "Home" },
+      { screen: "spell-management", flow: null, label: "Spell Management" },
+      { screen: "spell-management", flow: "cancel-confirm", label: "Cancel Confirmation" },
+      { screen: "activity", flow: null, label: "Activity" },
+      { screen: "spell-summary", flow: null, label: "Spell Summary" },
+    ],
+  },
+  {
+    id: "browse-discover",
+    label: "Browse & Discover",
+    description: "Explore available spells",
+    steps: [
+      { screen: "discover", flow: null, label: "Discover" },
+      { screen: "detail", flow: null, label: "Spell Detail" },
+    ],
+  },
+  {
+    id: "view-history",
+    label: "View History",
+    description: "Review past spell performance",
+    steps: [
+      { screen: "activity", flow: null, label: "Activity" },
+      { screen: "spell-summary", flow: null, label: "Spell Summary" },
+    ],
+  },
+  {
+    id: "cast-again",
+    label: "Cast Again",
+    description: "Returning user casts another spell",
+    steps: [
+      { screen: "home", flow: null, label: "Home" },
+      { screen: "discover", flow: null, label: "Discover" },
+      { screen: "detail", flow: null, label: "Spell Detail" },
+      { screen: "detail", flow: "config", label: "Configure" },
+      { screen: "detail", flow: "preview", label: "Preview" },
+      { screen: "detail", flow: "pending", label: "Pending" },
+      { screen: "detail", flow: "success", label: "Success" },
+      { screen: "home", flow: null, label: "Home (Updated)" },
+    ],
+  },
+  {
+    id: "failed-retry",
+    label: "Failed & Retry",
+    description: "Handle a failed transaction and retry",
+    steps: [
+      { screen: "detail", flow: "pending", label: "Pending" },
+      { screen: "detail", flow: "failed", label: "Failed" },
+      { screen: "detail", flow: "pending", label: "Retry Pending" },
+      { screen: "detail", flow: "success", label: "Success" },
+    ],
+  },
+]
+
+export type UserJourney = typeof USER_JOURNEYS[number]
+
 export type Spell = typeof SPELLS[number]
 export type ActiveSpell = typeof ACTIVE_SPELLS[number]
 export type SpellHistoryItem = typeof SPELL_HISTORY[number]

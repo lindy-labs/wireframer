@@ -26,7 +26,7 @@ const RECENT_ACTIVITY = [
 export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected = false, isDesktop = false, theme = 'dark', isFavorite = false, onToggleFavorite }: DetailScreenProps) {
   const bg = theme === 'dark' ? 'bg-dark-950' : 'bg-light-950'
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
   const border = theme === 'dark' ? 'border-dark-700' : 'border-light-700'
   const gradient = theme === 'dark' ? 'from-dark-950 via-dark-950' : 'from-light-950 via-light-950'
   const cardBg = theme === 'dark' ? 'bg-dark-800' : 'bg-light-800'
@@ -258,7 +258,10 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
 
       {/* Mobile floating CTA */}
       {!isDesktop && (
-        <div className="sticky bottom-0 left-0 right-0 px-2 pt-3 pb-4 bg-gradient-to-t from-white via-white to-transparent">
+        <div className={cn(
+          'sticky bottom-0 left-0 right-0 px-2 pt-3 pb-4 bg-gradient-to-t to-transparent',
+          theme === 'dark' ? 'from-dark-900 via-dark-900' : 'from-white via-white'
+        )}>
           <Button onClick={onCast} size="lg" className="w-full shadow-lg" theme={theme}>
             Cast Spell
           </Button>

@@ -20,10 +20,10 @@ interface HomeScreenProps {
 
 export function HomeScreen({ onNavigate, onSelectSpell, onSelectActiveSpell, onConnect, onWalletClick, isEmpty = false, isConnected = true, isDesktop = false, theme = 'dark', favoriteSpellIds = [] }: HomeScreenProps) {
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
-  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-500'
+  const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
   const textGreen = theme === 'dark' ? 'text-green-400' : 'text-green-600'
   const border = theme === 'dark' ? 'border-dark-700' : 'border-light-700'
-  const iconBg = theme === 'dark' ? 'bg-dark-800' : 'bg-light-800'
+  const iconBg = theme === 'dark' ? 'bg-dark-800' : 'bg-light-700'
 
   // Calculate portfolio totals
   const totalValue = ACTIVE_SPELLS.reduce((sum, s) => sum + parseFloat(s.currentValue.replace(',', '')), 0)

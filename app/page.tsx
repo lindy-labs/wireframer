@@ -73,8 +73,12 @@ export default function PrototypePage() {
   const [showJourneyPicker, setShowJourneyPicker] = useState(false)
   const [activeJourney, setActiveJourney] = useState<UserJourney | null>(null)
   const [journeyStepIndex, setJourneyStepIndex] = useState(0)
-  const [favoriteSpellIds, setFavoriteSpellIds] = useState<number[]>([1, 4]) // Pre-populate with some favorites for demo
+  const [favoriteSpellIds, setFavoriteSpellIds] = useState<number[]>([])
   const phoneRef = useRef<HTMLDivElement>(null)
+
+  // FTUX state: tracks what the user has actually done in the prototype
+  const [isConnected, setIsConnected] = useState(false)
+  const [hasCastSpell, setHasCastSpell] = useState(false)
 
   // Listen for OS theme changes
   useEffect(() => {
@@ -139,6 +143,20 @@ export default function PrototypePage() {
   const handleScreenChange = (id: string) => {
     setFlowState(null)
     setSelectedComponent(null)
+    // Screen picker sets FTUX state based on target screen
+    if (id === 'landing') {
+      setIsConnected(false)
+      setHasCastSpell(false)
+      setFavoriteSpellIds([])
+    } else if (id === 'home-empty') {
+      setIsConnected(true)
+      setHasCastSpell(false)
+      setFavoriteSpellIds([])
+    } else if (['home', 'activity', 'spell-management', 'spell-summary'].includes(id)) {
+      setIsConnected(true)
+      setHasCastSpell(true)
+    }
+    // discover + detail preserve current state (user might be browsing before or after casting)
     handleNavigate(id)
   }
 
@@ -155,8 +173,9 @@ export default function PrototypePage() {
   }
 
   // Cast flow handlers
-  const handleStartCast = () => setFlowState('connect')
+  const handleStartCast = () => setFlowState(isConnected ? 'config' : 'connect')
   const handleConnect = () => {
+    setIsConnected(true)
     // If coming from landing, go to home-empty after connecting
     if (screen === 'landing') {
       setFlowState(null)
@@ -177,6 +196,7 @@ export default function PrototypePage() {
   const handleRetryConnect = () => setFlowState('connect')
   const handleDone = () => {
     setFlowState(null)
+    setHasCastSpell(true)
     setScreen('home')
     setActiveTab('home')
   }
@@ -348,6 +368,16 @@ export default function PrototypePage() {
                     setFlowState(firstStep.flow)
                     setSelectedComponent(null)
                     setShowJourneyPicker(false)
+                    // Reset FTUX state for new-user journeys, set active state for returning-user journeys
+                    const newUserJourneys = ['cast-spell', 'connection-error']
+                    if (newUserJourneys.includes(journey.id)) {
+                      setIsConnected(false)
+                      setHasCastSpell(false)
+                      setFavoriteSpellIds([])
+                    } else {
+                      setIsConnected(true)
+                      setHasCastSpell(true)
+                    }
                   }}
                 >
                   <div className="flex items-center justify-between">
@@ -942,8 +972,8 @@ export default function PrototypePage() {
                     }}
                     onConnect={handleLandingConnect}
                     onWalletClick={() => setShowWallet(true)}
-                    isEmpty={screen === 'home-empty'}
-                    isConnected={true}
+                    isEmpty={!hasCastSpell}
+                    isConnected={isConnected}
                     isDesktop={viewportMode === 'desktop'}
                     theme={viewerMode}
                     favoriteSpellIds={favoriteSpellIds}
@@ -955,7 +985,7 @@ export default function PrototypePage() {
                     onSelectSpell={handleSelectSpell}
                     onConnect={handleLandingConnect}
                     onWalletClick={() => setShowWallet(true)}
-                    isConnected={true}
+                    isConnected={isConnected}
                     isDesktop={viewportMode === 'desktop'}
                     theme={viewerMode}
                     favoriteSpellIds={favoriteSpellIds}
@@ -968,7 +998,8 @@ export default function PrototypePage() {
                     onNavigate={handleNavigate}
                     onCast={handleStartCast}
                     onConnect={handleLandingConnect}
-                    isConnected={true}
+                    isConnected={isConnected}
+                    hasCastSpell={hasCastSpell}
                     isDesktop={viewportMode === 'desktop'}
                     theme={viewerMode}
                     isFavorite={favoriteSpellIds.includes(selectedSpell.id)}
@@ -984,7 +1015,8 @@ export default function PrototypePage() {
                     }}
                     onConnect={handleLandingConnect}
                     onWalletClick={() => setShowWallet(true)}
-                    isConnected={true}
+                    isEmpty={!hasCastSpell}
+                    isConnected={isConnected}
                     isDesktop={viewportMode === 'desktop'}
                     theme={viewerMode}
                   />
@@ -997,7 +1029,7 @@ export default function PrototypePage() {
                     onResume={() => setToast('Spell resumed')}
                     onCancel={() => setFlowState('cancel-confirm')}
                     onConnect={handleLandingConnect}
-                    isConnected={true}
+                    isConnected={isConnected}
                     isDesktop={viewportMode === 'desktop'}
                     theme={viewerMode}
                   />
@@ -1014,7 +1046,7 @@ export default function PrototypePage() {
                       }
                     }}
                     onConnect={handleLandingConnect}
-                    isConnected={true}
+                    isConnected={isConnected}
                     isDesktop={viewportMode === 'desktop'}
                     theme={viewerMode}
                   />
@@ -1024,7 +1056,7 @@ export default function PrototypePage() {
                     pageId={screen}
                     onNavigate={handleNavigate}
                     onConnect={handleLandingConnect}
-                    isConnected={true}
+                    isConnected={isConnected}
                     isDesktop={viewportMode === 'desktop'}
                     theme={viewerMode}
                   />
@@ -1074,6 +1106,7 @@ export default function PrototypePage() {
                     onDone={handleDone} 
                     onCastAnother={() => {
                       setFlowState(null)
+                      setHasCastSpell(true)
                       handleNavigate('discover')
                     }}
                     theme={viewerMode} 

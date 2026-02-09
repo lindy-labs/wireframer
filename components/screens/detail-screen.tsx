@@ -11,6 +11,7 @@ interface DetailScreenProps {
   onCast: () => void
   onConnect?: () => void
   isConnected?: boolean
+  hasCastSpell?: boolean
   isDesktop?: boolean
   theme?: 'dark' | 'light'
   isFavorite?: boolean
@@ -23,7 +24,7 @@ const RECENT_ACTIVITY = [
   { address: '0x2b3...9f1', amount: '2,500', time: '1h ago' },
 ]
 
-export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected = false, isDesktop = false, theme = 'dark', isFavorite = false, onToggleFavorite }: DetailScreenProps) {
+export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected = false, hasCastSpell = false, isDesktop = false, theme = 'dark', isFavorite = false, onToggleFavorite }: DetailScreenProps) {
   const bg = theme === 'dark' ? 'bg-dark-950' : 'bg-light-950'
   const textPrimary = theme === 'dark' ? 'text-white' : 'text-black'
   const textSecondary = theme === 'dark' ? 'text-dark-300' : 'text-light-400'
@@ -108,8 +109,8 @@ export function DetailScreen({ spell, onNavigate, onCast, onConnect, isConnected
     )
   }
 
-  // Check if user has an active position in this spell
-  const userPosition = ACTIVE_SPELLS.find(s => s.name === spell.name)
+  // Only show position if user has actually cast a spell in the prototype
+  const userPosition = hasCastSpell ? ACTIVE_SPELLS.find(s => s.name === spell.name) : null
 
   const UserPositionSection = () => {
     if (!userPosition) return null

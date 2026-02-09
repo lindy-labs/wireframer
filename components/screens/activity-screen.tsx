@@ -11,6 +11,7 @@ interface ActivityScreenProps {
   onSelectHistoryItem: (item: SpellHistoryItem) => void
   onConnect?: () => void
   onWalletClick?: () => void
+  isEmpty?: boolean
   isConnected?: boolean
   isDesktop?: boolean
   theme?: 'dark' | 'light'
@@ -21,6 +22,7 @@ export function ActivityScreen({
   onSelectHistoryItem,
   onConnect,
   onWalletClick,
+  isEmpty = false,
   isConnected = true,
   isDesktop = false,
   theme = 'dark',
@@ -73,23 +75,25 @@ export function ActivityScreen({
           Activity
         </h1>
 
-        {/* Filter tabs */}
-        <div className="flex gap-1 mb-2 overflow-x-auto no-scrollbar">
-          {filters.map((f) => (
-            <Button
-              key={f.id}
-              variant={filter === f.id ? 'default' : 'secondary'}
-              size="sm"
-              onClick={() => setFilter(f.id)}
-              theme={theme}
-            >
-              {f.label}
-            </Button>
-          ))}
-        </div>
+        {/* Filter tabs - hide when empty */}
+        {!isEmpty && (
+          <div className="flex gap-1 mb-2 overflow-x-auto no-scrollbar">
+            {filters.map((f) => (
+              <Button
+                key={f.id}
+                variant={filter === f.id ? 'default' : 'secondary'}
+                size="sm"
+                onClick={() => setFilter(f.id)}
+                theme={theme}
+              >
+                {f.label}
+              </Button>
+            ))}
+          </div>
+        )}
 
         {/* Activity list */}
-        {filteredHistory.length === 0 ? (
+        {isEmpty || filteredHistory.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12">
             <p className={cn('text-lg font-medium mb-1', textPrimary)}>No activity yet</p>
             <p className={cn('text-sm text-center mb-4', textSecondary)}>
